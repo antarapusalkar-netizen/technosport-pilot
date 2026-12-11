@@ -91,7 +91,7 @@ export function Segmented<T extends string>({
 }) {
   const toneOn = { mint: "bg-mint", coral: "bg-coral", lavender: "bg-lavender" };
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-2xl bg-bg p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-2xl bg-bg p-1 sm:flex-nowrap">
       {options.map((o) => {
         const on = value === o.value;
         return (
@@ -101,7 +101,7 @@ export function Segmented<T extends string>({
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+            className={`whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition sm:px-4 ${
               on ? `${toneOn[o.tone ?? "lavender"]} text-ink shadow-sm` : "text-muted hover:text-ink"
             }`}
           >

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Route, MapPin, Ruler, Shirt, Scale, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
 import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
 import StrategyTab from "@/components/StrategyTab";
+import StoreMapTab from "@/components/StoreMapTab";
 
 const TABS = [
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
@@ -133,8 +134,8 @@ function App() {
         </div>
       </header>
 
-      <nav className="sticky top-0 z-[1000] border-b border-ink/5 bg-bg/90 backdrop-blur" aria-label="Sections">
-        <div className="mx-auto grid max-w-6xl grid-cols-5 gap-1 px-2 py-2 sm:flex sm:gap-2 sm:px-4">
+      <nav className="sticky top-0 z-[1100] border-b border-ink/5 bg-bg/90 backdrop-blur" aria-label="Sections">
+        <div className="mx-auto grid max-w-6xl grid-cols-5 gap-1 px-2 py-2 md:flex md:gap-2 md:px-4">
           {TABS.map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
@@ -143,13 +144,13 @@ function App() {
                 key={t.id}
                 onClick={() => goTo(t.id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-medium transition sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${
+                className={`flex min-w-0 flex-col items-center gap-1 whitespace-nowrap rounded-2xl px-1 py-2 text-[11px] font-medium transition md:flex-row md:gap-2 md:px-4 md:text-sm ${
                   active ? "bg-lavender text-ink" : "text-muted hover:bg-white hover:text-ink"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="sm:hidden">{t.short}</span>
-                <span className="hidden sm:inline">{t.label}</span>
+                <span className="md:hidden">{t.short}</span>
+                <span className="hidden md:inline">{t.label}</span>
               </button>
             );
           })}
@@ -161,6 +162,8 @@ function App() {
           <p className="text-sm text-muted">Loading…</p>
         ) : tab === "strategy" ? (
           <StrategyTab />
+        ) : tab === "stores" ? (
+          <StoreMapTab />
         ) : (
           <ComingNext label={current.label} />
         )}

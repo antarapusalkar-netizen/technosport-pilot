@@ -14,3 +14,9 @@
 html { scroll-behavior: smooth; }
 body { background: #FAF8F5; color: #2E2A3B; }
 input, select, textarea, button { font: inherit; }
+
+/* keep Tailwind's image reset from squashing map tiles */
+.leaflet-container img { max-width: none !important; max-height: none !important; }
+.leaflet-container { font-family: inherit; background: #FAF8F5; }
+.leaflet-tooltip { border-radius: 12px; border: 1px solid #CFC6F2; color: #2E2A3B; box-shadow: 0 2px 8px rgba(46,42,59,0.08); }
+.soft-tiles { filter: grayscale(1) contrast(0.85) brightness(1.08); opacity: 0.75; }
