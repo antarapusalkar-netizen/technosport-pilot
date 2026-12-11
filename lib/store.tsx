@@ -1,78 +1,78 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { EMPTY_VALUES, SAMPLE_VALUES, Status, TESTS, statusFor } from "./tests";
 
-export type LogRow = { week: string; value: string };
-export type TestSet = {
-  vals: Record<number, Record<string, string>>;
-  logs: Record<number, LogRow[]>;
-  manual: Record<number, Status | "">;
-};
-export type PhaseState = { tasks: boolean[]; owner: string; start: string; end: string; gate: "" | "yes" | "no" };
-export type SurveyQuestion = { q: string; answered: number; counts: [string, number][] };
-export type SurveySummary = { name: string; total: number; questions: SurveyQuestion[]; skipped: string[] };
+export type YesNo = "" | "yes" | "no";
+export type TestResult = "" | "pass" | "fail"; // "" = Not yet
 
 export type AppState = {
-  version: 1;
-  plan: { phases: PhaseState[]; xs: boolean[] };
-  showSample: boolean;
-  sample: TestSet;
-  real: TestSet;
-  overrides: Record<number, Status | "">;
-  survey: SurveySummary | null;
+  version: 2;
+  strategy: {
+    day0: boolean[];
+    p1: boolean[];
+    pilotStores: string;
+    xs: boolean[];
+    stylesMissing: YesNo;
+    stylesText: string;
+    p2: Record<string, boolean>;
+    gate60: YesNo;
+    p3: boolean[];
+    tests: { result: TestResult; notes: string }[];
+  };
 };
 
-export const PHASE_TASK_COUNTS = [5, 4, 3];
-const STORAGE_KEY = "technosport-pilot-tracker-v1";
-
+const STORAGE_KEY = "technosport-pilot-tracker-v2";
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
-const emptySet = (vals: Record<number, Record<string, string>>): TestSet => ({ vals: clone(vals), logs: {}, manual: {} });
 
 export function defaultState(): AppState {
   return {
-    version: 1,
-    plan: {
-      phases: PHASE_TASK_COUNTS.map((n) => ({ tasks: Array(n).fill(false), owner: "", start: "", end: "", gate: "" })),
-      xs: [false, false, false, false],
+    version: 2,
+    strategy: {
+      day0: Array(5).fill(false),
+      p1: Array(4).fill(false),
+      pilotStores: "HSR Layout",
+      xs: Array(4).fill(false),
+      stylesMissing: "",
+      stylesText: "",
+      p2: {},
+      gate60: "",
+      p3: Array(3).fill(false),
+      tests: Array.from({ length: 6 }, () => ({ result: "" as TestResult, notes: "" })),
     },
-    showSample: true,
-    sample: emptySet(SAMPLE_VALUES),
-    real: emptySet(EMPTY_VALUES),
-    overrides: {},
-    survey: null,
   };
 }
 
-/** Merge anything loaded (localStorage or an imported file) onto defaults so missing keys never crash the app. */
+const bools = (src: unknown, base: boolean[]) => base.map((_, i) => Boolean(Array.isArray(src) ? src[i] : false));
+const yn = (v: unknown): YesNo => (v === "yes" || v === "no" ? v : "");
+const str = (v: unknown, d = "") => (typeof v === "string" ? v : d);
+
+/** Merge anything loaded (browser storage or an imported file) onto defaults so missing keys never crash the app. */
 export function normalise(raw: unknown): AppState {
   const d = defaultState();
-  if (!raw || typeof raw !== "object") return d;
-  const r = raw as Partial<AppState>;
-  const phases = d.plan.phases.map((p, i) => {
-    const rp = r.plan?.phases?.[i];
-    if (!rp) return p;
-    return {
-      tasks: p.tasks.map((_, j) => Boolean(rp.tasks?.[j])),
-      owner: String(rp.owner ?? ""),
-      start: String(rp.start ?? ""),
-      end: String(rp.end ?? ""),
-      gate: rp.gate === "yes" || rp.gate === "no" ? rp.gate : "",
-    } as PhaseState;
-  });
-  const set = (src: TestSet | undefined, base: TestSet): TestSet => ({
-    vals: Object.fromEntries(TESTS.map((t) => [t.id, { ...base.vals[t.id], ...(src?.vals?.[t.id] ?? {}) }])),
-    logs: src?.logs && typeof src.logs === "object" ? src.logs : {},
-    manual: src?.manual && typeof src.manual === "object" ? src.manual : {},
-  });
+  const r = (raw && typeof raw === "object" ? raw : {}) as { strategy?: Partial<AppState["strategy"]> };
+  const s = r.strategy ?? {};
+  const p2: Record<string, boolean> = {};
+  if (s.p2 && typeof s.p2 === "object") for (const [k, v] of Object.entries(s.p2)) p2[k] = Boolean(v);
   return {
-    version: 1,
-    plan: { phases, xs: d.plan.xs.map((_, i) => Boolean(r.plan?.xs?.[i])) },
-    showSample: typeof r.showSample === "boolean" ? r.showSample : true,
-    sample: set(r.sample, d.sample),
-    real: set(r.real, d.real),
-    overrides: r.overrides && typeof r.overrides === "object" ? r.overrides : {},
-    survey: r.survey && Array.isArray(r.survey.questions) ? r.survey : null,
+    version: 2,
+    strategy: {
+      day0: bools(s.day0, d.strategy.day0),
+      p1: bools(s.p1, d.strategy.p1),
+      pilotStores: str(s.pilotStores, d.strategy.pilotStores),
+      xs: bools(s.xs, d.strategy.xs),
+      stylesMissing: yn(s.stylesMissing),
+      stylesText: str(s.stylesText),
+      p2,
+      gate60: yn(s.gate60),
+      p3: bools(s.p3, d.strategy.p3),
+      tests: d.strategy.tests.map((t, i) => {
+        const x = Array.isArray(s.tests) ? s.tests[i] : undefined;
+        return {
+          result: x?.result === "pass" || x?.result === "fail" ? x.result : "",
+          notes: str(x?.notes),
+        };
+      }),
+    },
   };
 }
 
@@ -130,11 +130,10 @@ export function useStore() {
   return c;
 }
 
-export function activeSet(s: AppState): TestSet {
-  return s.showSample ? s.sample : s.real;
-}
-
-export function computedStatuses(s: AppState) {
-  const set = activeSet(s);
-  return TESTS.map((t) => ({ def: t, ...statusFor(t, set.vals[t.id], set.manual[t.id] ?? "") }));
+/** Pilot store names typed in Tab 1 (comma or new-line separated). */
+export function pilotStoreList(s: AppState): string[] {
+  return s.strategy.pilotStores
+    .split(/[,\n]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
 }

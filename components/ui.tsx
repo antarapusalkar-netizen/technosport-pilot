@@ -1,101 +1,58 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import type { Status } from "@/lib/tests";
+import { Lock } from "lucide-react";
 
+/** Small source label shown under every number. */
 export function Source({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-xs text-purple/80">[{children}]</p>;
+  return <p className="mt-1 text-[11px] leading-snug text-muted">Source: {children}</p>;
 }
 
 export function Card({
   title,
+  kicker,
   icon: Icon,
-  source,
   children,
   className = "",
-  tone = "light",
+  accent,
+  locked,
+  lockedText,
 }: {
   title?: string;
+  kicker?: string;
   icon?: LucideIcon;
-  source?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
-  tone?: "light" | "white";
+  accent?: "lavender" | "peach" | "mint" | "coral";
+  locked?: boolean;
+  lockedText?: string;
 }) {
+  const bar = { lavender: "bg-lavender", peach: "bg-peach", mint: "bg-mint", coral: "bg-coral" }[accent ?? "lavender"];
   return (
-    <section
-      className={`rounded-2xl p-5 ${tone === "light" ? "bg-card" : "bg-white ring-1 ring-card"} ${className}`}
-    >
-      {title && (
-        <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-navy">
-          {Icon && <Icon className="h-5 w-5 shrink-0 text-orange" aria-hidden />}
-          {title}
-        </h3>
+    <section className={`relative overflow-hidden rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(46,42,59,0.06)] ring-1 ring-ink/5 sm:p-6 ${className}`}>
+      <div className={`absolute inset-x-0 top-0 h-1.5 ${bar}`} aria-hidden />
+      {(title || kicker) && (
+        <header className="mb-4 flex items-start gap-3">
+          {Icon && (
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${bar}`}>
+              <Icon className="h-5 w-5 text-ink" aria-hidden />
+            </span>
+          )}
+          <div className="min-w-0">
+            {kicker && <div className="text-xs font-medium uppercase tracking-wide text-muted">{kicker}</div>}
+            {title && <h3 className="text-lg font-semibold leading-tight">{title}</h3>}
+          </div>
+        </header>
       )}
-      {children}
-      {source && <Source>{source}</Source>}
+      {locked ? (
+        <div className="flex items-center gap-3 rounded-2xl bg-bg p-4 text-sm text-muted">
+          <Lock className="h-4 w-4 shrink-0" aria-hidden />
+          {lockedText}
+        </div>
+      ) : (
+        children
+      )}
     </section>
-  );
-}
-
-export function SectionTitle({ letter, children }: { letter?: string; children: React.ReactNode }) {
-  return (
-    <h2 className="mb-4 mt-10 flex items-center gap-3 text-lg font-bold text-navy first:mt-0 sm:text-xl">
-      {letter && (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-sm text-white">
-          {letter}
-        </span>
-      )}
-      {children}
-    </h2>
-  );
-}
-
-const CHIP: Record<Status, string> = {
-  PASS: "bg-green-100 text-green-800 ring-green-300",
-  BETWEEN: "bg-amber-100 text-amber-800 ring-amber-300",
-  STOP: "bg-red-100 text-red-800 ring-red-300",
-  "NO DATA": "bg-gray-100 text-gray-600 ring-gray-300",
-};
-
-export function StatusChip({ status, big = false }: { status: Status; big?: boolean }) {
-  const label = status === "BETWEEN" ? "BETWEEN: fix and rerun" : status;
-  return (
-    <span
-      className={`inline-flex items-center rounded-full font-bold ring-1 ${CHIP[status]} ${
-        big ? "px-4 py-1.5 text-sm" : "px-3 py-1 text-xs"
-      }`}
-    >
-      {label}
-    </span>
-  );
-}
-
-export function Progress({ value, label }: { value: number; label?: string }) {
-  const pct = Math.round(value * 100);
-  return (
-    <div>
-      <div className="mb-1 flex justify-between text-xs font-semibold text-purple">
-        <span>{label ?? "Progress"}</span>
-        <span>{pct}% done</span>
-      </div>
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-orange transition-all" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
-
-export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
-  const { label, className = "", ...rest } = props;
-  return (
-    <label className={`block text-xs font-semibold text-purple ${className}`}>
-      {label}
-      <input
-        {...rest}
-        className="mt-1 block w-full rounded-lg border border-purple/20 bg-white px-3 py-2 text-sm font-normal text-navy placeholder:text-purple/40 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30"
-      />
-    </label>
   );
 }
 
@@ -109,14 +66,66 @@ export function Check({
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-white/60">
+    <label className="flex cursor-pointer items-start gap-3 rounded-xl px-2 py-2 text-sm transition hover:bg-bg">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 accent-orange"
+        className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#8E7FD6]"
       />
-      <span className={checked ? "text-purple/60 line-through" : "text-navy"}>{children}</span>
+      <span className={checked ? "text-muted line-through decoration-muted/50" : ""}>{children}</span>
     </label>
+  );
+}
+
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+}: {
+  value: T;
+  options: { value: T; label: string; tone?: "mint" | "coral" | "lavender" }[];
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  const toneOn = { mint: "bg-mint", coral: "bg-coral", lavender: "bg-lavender" };
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-2xl bg-bg p-1">
+      {options.map((o) => {
+        const on = value === o.value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(o.value)}
+            className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+              on ? `${toneOn[o.tone ?? "lavender"]} text-ink shadow-sm` : "text-muted hover:text-ink"
+            }`}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export const inputClass =
+  "block w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-[#8E7FD6] focus:outline-none focus:ring-4 focus:ring-lavender/50";
+
+export function MiniProgress({ done, total }: { done: number; total: number }) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <div className="mb-3 flex items-center gap-3">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
+        <div className="h-full rounded-full bg-lavender transition-all" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="text-xs text-muted">
+        {done}/{total}
+      </span>
+    </div>
   );
 }

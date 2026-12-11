@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #241D44;
-  --color-purple: #44377B;
-  --color-orange: #FF7B00;
-  --color-card: #EFEEF5;
-  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #FAF8F5;
+  --color-ink: #2E2A3B;
+  --color-lavender: #CFC6F2;
+  --color-peach: #FFD8C2;
+  --color-mint: #CDEBD9;
+  --color-coral: #F4B6B6;
+  --color-muted: #6E6880;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
-body { background: #ffffff; color: #241D44; }
-input, select, textarea { font: inherit; }
+body { background: #FAF8F5; color: #2E2A3B; }
+input, select, textarea, button { font: inherit; }
