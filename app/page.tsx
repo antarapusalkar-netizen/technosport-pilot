@@ -5,6 +5,7 @@ import { Route, MapPin, Ruler, Shirt, Scale, Download, Upload, RotateCcw, Hourgl
 import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
 import StrategyTab from "@/components/StrategyTab";
 import StoreMapTab from "@/components/StoreMapTab";
+import SizeCardTab from "@/components/SizeCardTab";
 
 const TABS = [
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
@@ -164,6 +165,8 @@ function App() {
           <StrategyTab />
         ) : tab === "stores" ? (
           <StoreMapTab />
+        ) : tab === "size" ? (
+          <SizeCardTab />
         ) : (
           <ComingNext label={current.label} />
         )}
