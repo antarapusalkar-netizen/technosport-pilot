@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Route, MapPin, Ruler, Shirt, Scale, Target, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
+import { Route, MapPin, Ruler, Shirt, Scale, Target, Swords, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
 import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
 import ProblemTab from "@/components/ProblemTab";
+import CompetitionTab from "@/components/CompetitionTab";
 import StrategyTab from "@/components/StrategyTab";
 import StoreMapTab from "@/components/StoreMapTab";
 import SizeCardTab from "@/components/SizeCardTab";
@@ -12,6 +13,7 @@ import ScorerTab from "@/components/ScorerTab";
 
 const TABS = [
   { id: "problem", label: "The Problem", short: "Problem", icon: Target },
+  { id: "competition", label: "Competition", short: "Rivals", icon: Swords },
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
   { id: "stores", label: "Store Map", short: "Stores", icon: MapPin },
   { id: "size", label: "Size Card", short: "Size", icon: Ruler },
@@ -167,6 +169,8 @@ function App() {
           <p className="text-sm text-muted">Loading…</p>
         ) : tab === "problem" ? (
           <ProblemTab />
+        ) : tab === "competition" ? (
+          <CompetitionTab />
         ) : tab === "strategy" ? (
           <StrategyTab />
         ) : tab === "stores" ? (

@@ -1,9 +1,9 @@
 "use client";
 
-import { Shirt, IndianRupee, Ruler, RotateCcw, BarChart3, Tag, Palette } from "lucide-react";
+import { Shirt, IndianRupee, Ruler, RotateCcw, BarChart3, Palette } from "lucide-react";
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Card, Source } from "./ui";
-import { AUDIT, AUDIT_SOURCE, COLOURS, COLOUR_SOURCE, MRP, MRP_SOURCE } from "@/lib/rangeData";
+import { AUDIT, AUDIT_SOURCE, COLOURS, COLOUR_SOURCE } from "@/lib/rangeData";
 
 const rs = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
@@ -21,9 +21,6 @@ function Stat({ icon: Icon, label, value, tone }: { icon: typeof Shirt; label: s
 }
 
 export default function RangeTab() {
-  const lo = 400;
-  const hi = 1600;
-  const pos = (v: number) => ((v - lo) / (hi - lo)) * 100;
 
   return (
     <div className="space-y-5">
@@ -34,7 +31,7 @@ export default function RangeTab() {
         <Stat icon={RotateCcw} label="Returns" value={AUDIT.returns} tone="bg-coral" />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div>
         <Card title="Listings by item type" kicker="Top 5 types" icon={BarChart3} accent="lavender">
           <div className="h-[240px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -51,32 +48,6 @@ export default function RangeTab() {
           <Source>{AUDIT_SOURCE}</Source>
         </Card>
 
-        <Card title="Legging MRP: where TechnoSport sits" kicker="Price per legging (MRP)" icon={Tag} accent="peach">
-          <div className="space-y-4">
-            {MRP.map((b) => (
-              <div key={b.brand}>
-                <div className="mb-1 flex items-baseline justify-between text-sm">
-                  <span className={b.us ? "font-semibold" : ""}>{b.brand}</span>
-                  <span className="text-muted">
-                    {rs(b.min)}–{b.max.toLocaleString("en-IN")}
-                  </span>
-                </div>
-                <div className="relative h-3 rounded-full bg-bg">
-                  <div
-                    className={`absolute inset-y-0 rounded-full ${b.us ? "bg-peach ring-1 ring-ink/30" : "bg-lavender"}`}
-                    style={{ left: `${pos(b.min)}%`, width: `${pos(b.max) - pos(b.min)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-            <div className="flex justify-between text-[11px] text-muted">
-              <span>{rs(lo)}</span>
-              <span>{rs(hi)}</span>
-            </div>
-          </div>
-          <p className="mt-3 rounded-2xl bg-peach/40 p-3 text-sm">TechnoSport&apos;s top legging MRP is below every rival&apos;s lowest.</p>
-          <Source>{MRP_SOURCE}</Source>
-        </Card>
       </div>
 
       <Card title="Colours offered per item type" kicker="Most-listed colours" icon={Palette} accent="mint">
