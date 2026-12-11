@@ -1,10 +1,24 @@
 # TechnoSport Women's Pilot Tracker
 
-MVP for a MESA Business Strategy Lab project: evidence, a 90-day fit-first pilot plan, six tests and a day-90 decision.
+Women's activewear first: a 90-day test before betting on stock.
 
-- Next.js (App Router) + Tailwind, no database, no login.
-- Everything you type is saved in your browser (localStorage). Use **Export data** / **Import data** to pass a tracker to someone else.
+Live: https://technosport-pilot.vercel.app
 
-Run locally: `npm install` then `npm run dev`, open http://localhost:3000.
+## Tabs
+1. **90-Day Strategy**: Day 0 → Day 90 checklists, the Day-30 XS gate, the Day-60 gate and the six Day-90 tests with a Scale / Fix / Stop result.
+2. **Store Map**: TechnoSport's exclusive and TechnoExpress stores by city (technosport.in/store, read 11 Dec 2026). Store density, not sales.
+3. **Size Card**: concept size card benchmarked on H&M India's size guide, TechnoSport's own tights chart, and a "Find my size" quiz.
+4. **Women's Range**: website audit numbers, a competitor legging price strip, and colours per item type.
+5. **Category Scorer**: Women vs Kids vs Innerwear on 6 criteria with adjustable weights.
 
-MVP by Antara Pusalkar and Milind Mali, MESA School of Business. Numbers are from our research; replace with TechnoSport's data when available.
+Every number shows its source. No login and no database: data stays in your browser (Reset / Export data / Import data).
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
+
+Built with Next.js, Tailwind CSS, lucide-react, Recharts and Leaflet (map © OpenStreetMap contributors).
+
+MVP by Antara Pusalkar and Milind Mali, MESA School of Business. Concept tool; numbers to be replaced with TechnoSport data.
