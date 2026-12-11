@@ -6,6 +6,7 @@ import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
 import StrategyTab from "@/components/StrategyTab";
 import StoreMapTab from "@/components/StoreMapTab";
 import SizeCardTab from "@/components/SizeCardTab";
+import RangeTab from "@/components/RangeTab";
 
 const TABS = [
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
@@ -167,6 +168,8 @@ function App() {
           <StoreMapTab />
         ) : tab === "size" ? (
           <SizeCardTab />
+        ) : tab === "range" ? (
+          <RangeTab />
         ) : (
           <ComingNext label={current.label} />
         )}
