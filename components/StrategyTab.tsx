@@ -35,7 +35,7 @@ const P3 = [
 ];
 
 export const TESTS = [
-  { name: "Fit info", line: "Size returns fall (assumed baseline 20% → 16%; replace with TechnoSport's real baseline)", src: "assumed baseline, " + PLAN_SRC },
+  { name: "Fit info", line: "Size returns fall (assumed baseline 20% → 16%)", src: "assumed baseline, " + PLAN_SRC },
   { name: "XS", line: "XS sells and returns like S" },
   { name: "New styles", line: "New styles sell at least as well as the range average" },
   { name: "Store fit checks", line: "Store fit checks turn more try-ons into sales" },

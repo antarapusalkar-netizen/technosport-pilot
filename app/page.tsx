@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Route, MapPin, Ruler, Shirt, Scale, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
+import { Route, MapPin, Ruler, Shirt, Scale, Target, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
 import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
+import ProblemTab from "@/components/ProblemTab";
 import StrategyTab from "@/components/StrategyTab";
 import StoreMapTab from "@/components/StoreMapTab";
 import SizeCardTab from "@/components/SizeCardTab";
@@ -10,6 +11,7 @@ import RangeTab from "@/components/RangeTab";
 import ScorerTab from "@/components/ScorerTab";
 
 const TABS = [
+  { id: "problem", label: "The Problem", short: "Problem", icon: Target },
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
   { id: "stores", label: "Store Map", short: "Stores", icon: MapPin },
   { id: "size", label: "Size Card", short: "Size", icon: Ruler },
@@ -104,7 +106,7 @@ function ComingNext({ label }: { label: string }) {
 
 function App() {
   const { loaded } = useStore();
-  const [tab, setTab] = useState<TabId>("strategy");
+  const [tab, setTab] = useState<TabId>("problem");
 
   useEffect(() => {
     const fromHash = () => {
@@ -138,7 +140,7 @@ function App() {
       </header>
 
       <nav className="sticky top-0 z-[1100] border-b border-ink/5 bg-bg/90 backdrop-blur" aria-label="Sections">
-        <div className="mx-auto grid max-w-6xl grid-cols-5 gap-1 px-2 py-2 md:flex md:gap-2 md:px-4">
+        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] lg:gap-2 lg:px-4">
           {TABS.map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
@@ -147,13 +149,13 @@ function App() {
                 key={t.id}
                 onClick={() => goTo(t.id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-w-0 flex-col items-center gap-1 whitespace-nowrap rounded-2xl px-1 py-2 text-[11px] font-medium transition md:flex-row md:gap-2 md:px-4 md:text-sm ${
+                className={`flex shrink-0 flex-col items-center gap-1 whitespace-nowrap rounded-2xl px-3 py-2 text-[11px] font-medium transition sm:text-xs lg:flex-row lg:gap-2 lg:px-4 lg:text-sm ${
                   active ? "bg-lavender text-ink" : "text-muted hover:bg-white hover:text-ink"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="md:hidden">{t.short}</span>
-                <span className="hidden md:inline">{t.label}</span>
+                <span className="lg:hidden">{t.short}</span>
+                <span className="hidden lg:inline">{t.label}</span>
               </button>
             );
           })}
@@ -163,6 +165,8 @@ function App() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">
         {!loaded ? (
           <p className="text-sm text-muted">Loading…</p>
+        ) : tab === "problem" ? (
+          <ProblemTab />
         ) : tab === "strategy" ? (
           <StrategyTab />
         ) : tab === "stores" ? (
@@ -180,7 +184,7 @@ function App() {
 
       <footer className="mt-10 border-t border-ink/5">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
-          MVP by Antara Pusalkar and Milind Mali, MESA School of Business. Concept tool; numbers to be replaced with TechnoSport data.
+          MVP by Antara Pusalkar and Milind Mali, MESA School of Business.
         </div>
       </footer>
     </div>

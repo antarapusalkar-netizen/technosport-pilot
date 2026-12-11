@@ -119,7 +119,7 @@ export default function StoreMapTab() {
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5">
           <div className="border-b border-coral/60 bg-coral/30 px-4 py-2.5 text-center text-xs">
-            <b>Store density, NOT sales.</b> TechnoSport has not shared sales by city; swap it in when available.
+            <b>Store density, NOT sales.</b> Bigger circle = more stores in that city.
           </div>
           <div className="h-[420px] sm:h-[540px]">
             <StoreMap cities={STORE_CITIES} mode={mode} pilotSlugs={pilotSlugs} showPilot={showPilot} onSelect={setSelected} />
