@@ -7,6 +7,7 @@ import StrategyTab from "@/components/StrategyTab";
 import StoreMapTab from "@/components/StoreMapTab";
 import SizeCardTab from "@/components/SizeCardTab";
 import RangeTab from "@/components/RangeTab";
+import ScorerTab from "@/components/ScorerTab";
 
 const TABS = [
   { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
@@ -170,6 +171,8 @@ function App() {
           <SizeCardTab />
         ) : tab === "range" ? (
           <RangeTab />
+        ) : tab === "scorer" ? (
+          <ScorerTab />
         ) : (
           <ComingNext label={current.label} />
         )}

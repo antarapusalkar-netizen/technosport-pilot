@@ -19,6 +19,8 @@ export type AppState = {
     p3: boolean[];
     tests: { result: TestResult; notes: string }[];
   };
+  /** Category Scorer weights, one per criterion, 0 to 3. */
+  weights: number[];
 };
 
 const STORAGE_KEY = "technosport-pilot-tracker-v2";
@@ -39,6 +41,7 @@ export function defaultState(): AppState {
       p3: Array(3).fill(false),
       tests: Array.from({ length: 6 }, () => ({ result: "" as TestResult, notes: "" })),
     },
+    weights: Array(6).fill(1),
   };
 }
 
@@ -49,7 +52,7 @@ const str = (v: unknown, d = "") => (typeof v === "string" ? v : d);
 /** Merge anything loaded (browser storage or an imported file) onto defaults so missing keys never crash the app. */
 export function normalise(raw: unknown): AppState {
   const d = defaultState();
-  const r = (raw && typeof raw === "object" ? raw : {}) as { strategy?: Partial<AppState["strategy"]> };
+  const r = (raw && typeof raw === "object" ? raw : {}) as { strategy?: Partial<AppState["strategy"]>; weights?: unknown };
   const s = r.strategy ?? {};
   const p2: Record<string, boolean> = {};
   if (s.p2 && typeof s.p2 === "object") for (const [k, v] of Object.entries(s.p2)) p2[k] = Boolean(v);
@@ -73,6 +76,10 @@ export function normalise(raw: unknown): AppState {
         };
       }),
     },
+    weights: d.weights.map((w, i) => {
+      const v = Array.isArray(r.weights) ? Number(r.weights[i]) : NaN;
+      return Number.isInteger(v) && v >= 0 && v <= 3 ? v : w;
+    }),
   };
 }
 
