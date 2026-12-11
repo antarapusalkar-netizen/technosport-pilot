@@ -3,10 +3,11 @@
 import { ClipboardList, Search, Package, TrendingUp, Flag, DoorOpen, Sparkles, CircleAlert, Check as CheckIcon } from "lucide-react";
 import { Card, Check, MiniProgress, Segmented, Source, inputClass } from "./ui";
 import { TestResult, YesNo, useStore } from "@/lib/store";
+import NextStepCard from "./NextStepCard";
 
 const PLAN_SRC = "our pilot plan, MESA project, Dec 2026";
 
-const DAY0 = [
+export const DAY0 = [
   "One owner at TechnoSport",
   "3–5 own stores and 10–15 hero general-trade retailers",
   "Sales by size and style",
@@ -14,21 +15,21 @@ const DAY0 = [
   "Cost sheet and lead time",
 ];
 
-const P1 = [
+export const P1 = [
   "Pick 3–5 own stores and 10–15 hero retailers",
   "Pull size-wise sales and return reasons",
   "Survey women",
   "Add measurements and a size guide to the top women's product pages",
 ];
 
-const XS_SIGNALS = [
+export const XS_SIGNALS = [
   "S sells out fastest",
   "S is returned as “too big”",
   "Women say S is too big",
   "Stores log XS requests",
 ];
 
-const P3 = [
+export const P3 = [
   "Sell online, in stores and at the hero retailers",
   "Read the results weekly against the baseline",
   "At least 4 weeks of data",
@@ -138,6 +139,7 @@ export default function StrategyTab() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <Timeline stages={stages} fraction={fraction} />
+      <NextStepCard />
 
       {/* Day 0 */}
       <Card kicker="Day 0" title="What we need to start" icon={ClipboardList} accent="lavender">
