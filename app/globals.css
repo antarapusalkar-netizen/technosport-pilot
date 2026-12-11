@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #FAF8F5;
-  --color-ink: #2E2A3B;
-  --color-lavender: #CFC6F2;
-  --color-peach: #FFD8C2;
-  --color-mint: #CDEBD9;
-  --color-coral: #F4B6B6;
-  --color-muted: #6E6880;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+@theme inline {
+  --color-bg: #F5F3EE;
+  --color-ink: #304B7D;
+  --color-navy: #304B7D;
+  --color-orange: #E18D3D;
+  --color-orange-ink: #B9631F;
+  --color-lavender: #D9DFEC;
+  --color-panel: #EAEDF4;
+  --color-steel: #C7CEDE;
+  --color-peach: #F8E3CC;
+  --color-sand: #F8EBDC;
+  --color-note: #FCEBBC;
+  --color-mint: #D3E9D6;
+  --color-coral: #F3C9BE;
+  --color-muted: #6B7286;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 html { scroll-behavior: smooth; }
-body { background: #FAF8F5; color: #2E2A3B; }
+body { background: #F5F3EE; color: #304B7D; }
 input, select, textarea, button { font: inherit; }
 
 /* keep Tailwind's image reset from squashing map tiles */
 .leaflet-container img { max-width: none !important; max-height: none !important; }
-.leaflet-container { font-family: inherit; background: #FAF8F5; }
-.leaflet-tooltip { border-radius: 12px; border: 1px solid #CFC6F2; color: #2E2A3B; box-shadow: 0 2px 8px rgba(46,42,59,0.08); }
+.leaflet-container { font-family: inherit; background: #F5F3EE; }
+.leaflet-tooltip { border-radius: 12px; border: 1px solid #C7CEDE; color: #304B7D; box-shadow: 0 2px 8px rgba(46,42,59,0.08); }
 .soft-tiles { filter: grayscale(1) contrast(0.85) brightness(1.08); opacity: 0.75; }

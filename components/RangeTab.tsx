@@ -2,10 +2,10 @@
 
 import { Shirt, IndianRupee, Ruler, RotateCcw, BarChart3, Palette } from "lucide-react";
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { Card, Source } from "./ui";
+import { Card, Source, PageHeader } from "./ui";
 import { AUDIT, AUDIT_SOURCE, COLOURS, COLOUR_SOURCE } from "@/lib/rangeData";
 
-const rs = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
+const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 function Stat({ icon: Icon, label, value, tone }: { icon: typeof Shirt; label: string; value: string; tone: string }) {
   return (
@@ -24,6 +24,7 @@ export default function RangeTab() {
 
   return (
     <div className="space-y-5">
+      <PageHeader kicker="What's on the shelf" title="TechnoSport's women's range today" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat icon={Shirt} label="Women's listings" value={AUDIT.listings.toLocaleString("en-IN")} tone="bg-lavender" />
         <Stat icon={IndianRupee} label="Price range" value={`${rs(AUDIT.priceMin)}–${AUDIT.priceMax.toLocaleString("en-IN")}`} tone="bg-peach" />
@@ -37,9 +38,9 @@ export default function RangeTab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={AUDIT.byType} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
                 <XAxis type="number" hide domain={[0, "dataMax"]} />
-                <YAxis type="category" dataKey="type" width={88} tickLine={false} axisLine={false} tick={{ fill: "#2E2A3B", fontSize: 13 }} />
-                <Bar dataKey="count" fill="#CFC6F2" radius={[0, 10, 10, 0]} barSize={24} isAnimationActive={false}>
-                  <LabelList dataKey="count" position="right" style={{ fill: "#2E2A3B", fontSize: 13, fontWeight: 600 }} />
+                <YAxis type="category" dataKey="type" width={88} tickLine={false} axisLine={false} tick={{ fill: "#304B7D", fontSize: 13 }} />
+                <Bar dataKey="count" fill="#304B7D" radius={[0, 10, 10, 0]} barSize={24} isAnimationActive={false}>
+                  <LabelList dataKey="count" position="right" style={{ fill: "#304B7D", fontSize: 13, fontWeight: 600 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -53,7 +54,7 @@ export default function RangeTab() {
       <Card title="Colours offered per item type" kicker="Most-listed colours" icon={Palette} accent="mint">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           {COLOURS.map((c) => (
-            <div key={c.type} className="rounded-2xl bg-bg p-3 sm:p-4">
+            <div key={c.type} className="rounded-2xl bg-panel p-3 sm:p-4">
               <div className="font-semibold">{c.type}</div>
               <div className="text-xs text-muted">
                 {c.names} colour names across {c.listingsToday} listings

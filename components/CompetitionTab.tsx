@@ -1,7 +1,7 @@
 "use client";
 
 import { ThumbsUp, ThumbsDown, Swords } from "lucide-react";
-import { Card, Source } from "./ui";
+import { Card, Source, PageHeader } from "./ui";
 import PriceStrip from "./PriceStrip";
 import { RIVALS } from "@/lib/competitionData";
 
@@ -19,20 +19,17 @@ function Row({ label, value, badge }: { label: string; value: string; badge?: st
 export default function CompetitionTab() {
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="text-xl font-bold tracking-tight">Women&apos;s leggings: TechnoSport vs three rivals</h2>
-        <p className="text-sm text-muted">Same item compared on every brand&apos;s own website.</p>
-      </div>
+      <PageHeader kicker="How we compare" title="TechnoSport vs three rivals on women's leggings" hand="same item, every brand's own website" />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {RIVALS.map((r) => (
           <section
             key={r.brand}
-            className={`rounded-3xl bg-white p-5 ring-1 ${r.us ? "ring-2 ring-[#8E7FD6]" : "ring-ink/5"}`}
+            className={`rounded-3xl bg-white p-5 ring-1 ${r.us ? "ring-2 ring-[#E18D3D]" : "ring-ink/5"}`}
           >
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-lg font-semibold">{r.brand}</h3>
-              {r.us && <span className="rounded-full bg-lavender px-2 py-0.5 text-[11px] font-medium">Us</span>}
+              {r.us && <span className="rounded-full bg-orange px-2 py-0.5 text-[11px] font-bold text-white">Us</span>}
             </div>
             <div className="divide-y divide-ink/5">
               <Row label="Leggings listed" value={r.leggings} />

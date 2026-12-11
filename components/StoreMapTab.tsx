@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { Store, Zap, Building2, Info, MapPin, Star } from "lucide-react";
-import { Segmented, Source } from "./ui";
+import { Segmented, Source, PageHeader } from "./ui";
 import { pilotStoreList, useStore } from "@/lib/store";
 import { STORE_CITIES, STORE_SOURCE } from "@/lib/storeData";
 import { countFor, type MapMode } from "@/lib/mapUtil";
@@ -41,7 +41,7 @@ function Stat({ icon: Icon, tone, label, value, sub }: { icon: typeof Store; ton
         </span>
         <span className="text-sm text-muted">{label}</span>
       </div>
-      <div className="mt-3 text-2xl font-bold tracking-tight">{value}</div>
+      <div className="mt-3 text-2xl font-black tracking-tight">{value}</div>
       <div className="text-sm text-muted">{sub}</div>
       <Source>{STORE_SOURCE}</Source>
     </div>
@@ -74,6 +74,7 @@ export default function StoreMapTab() {
 
   return (
     <div className="space-y-5">
+      <PageHeader kicker="Where TechnoSport sells" title="Its stores, city by city" />
       <div className="grid gap-4 md:grid-cols-3">
         <Stat icon={Store} tone="bg-lavender" label="Exclusive Brand Stores" value={`${totals.ebo} stores`} sub={`in ${totals.eboCities} cities`} />
         <Stat icon={Zap} tone="bg-peach" label="TechnoExpress stores" value={`${totals.tx} stores`} sub={`in ${totals.txCities} cities`} />
@@ -107,7 +108,7 @@ export default function StoreMapTab() {
           role="switch"
           aria-checked={showPilot}
           onClick={() => setShowPilot((v) => !v)}
-          className="flex items-center gap-3 rounded-2xl bg-bg px-4 py-2 text-sm font-medium"
+          className="flex items-center gap-3 rounded-2xl bg-panel px-4 py-2 text-sm font-medium"
         >
           <span className={`relative h-6 w-11 rounded-full transition ${showPilot ? "bg-peach ring-1 ring-ink/30" : "bg-ink/15"}`}>
             <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${showPilot ? "left-[22px]" : "left-0.5"}`} />
@@ -189,7 +190,7 @@ export default function StoreMapTab() {
                 <li key={c.slug}>
                   <button
                     onClick={() => setSelected(c.slug)}
-                    className={`flex w-full justify-between rounded-xl px-2 py-1.5 text-left hover:bg-bg ${selected === c.slug ? "bg-lavender/40" : ""}`}
+                    className={`flex w-full justify-between rounded-xl px-2 py-1.5 text-left hover:bg-panel ${selected === c.slug ? "bg-lavender/40" : ""}`}
                   >
                     <span>
                       {c.name}

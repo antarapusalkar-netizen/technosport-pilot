@@ -2,7 +2,7 @@
 
 import { Scale, Trophy, RotateCcw } from "lucide-react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { Card, Source } from "./ui";
+import { Card, Source, PageHeader } from "./ui";
 import { useStore } from "@/lib/store";
 
 const CATS = ["Women", "Kids", "Innerwear"] as const;
@@ -15,7 +15,7 @@ const CRITERIA: { name: string; scores: [number, number, number] }[] = [
   { name: "Cost to test", scores: [3, 1, 1] },
 ];
 const SOURCE = "our scoring, MESA project, Dec 2026 (scores 1–3 are our judgement)";
-const FILL = ["#FFD8C2", "#CFC6F2", "#CDEBD9"];
+const FILL = ["#E18D3D", "#304B7D", "#C7CEDE"];
 
 export default function ScorerTab() {
   const { state, update } = useStore();
@@ -46,7 +46,7 @@ export default function ScorerTab() {
             s.weights = next;
           })
         }
-        className="w-24 accent-[#8E7FD6]"
+        className="w-24 accent-[#E18D3D]"
       />
       <span className="w-4 text-center font-semibold">{w[i]}</span>
     </div>
@@ -54,6 +54,7 @@ export default function ScorerTab() {
 
   return (
     <div className="space-y-5">
+      <PageHeader kicker="Why women first, not kids or innerwear?" title="Score the three categories" hand="Smallest market, but the quickest and cheapest to try" />
       <Card title="Which category first?" kicker="Score 1–3 per criterion, times its weight" icon={Scale} accent="lavender">
         <div className="-mx-1 overflow-x-auto">
           <table className="w-full min-w-[280px] text-sm">
@@ -105,14 +106,14 @@ export default function ScorerTab() {
                 s.weights = Array(6).fill(1);
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-full bg-bg px-3 py-1.5 text-xs font-medium disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-full bg-panel px-3 py-1.5 text-xs font-medium disabled:opacity-40"
           >
             <RotateCcw className="h-3.5 w-3.5" /> All weights to 1
           </button>
         </div>
-        <p className="mt-4 rounded-2xl bg-bg p-3 text-xs leading-relaxed text-muted">
-          Women&apos;s market size covers only city women who exercise (activewear, Rs 3,050–6,090 Cr); the kids&apos; (Rs 1,09,600 Cr, IMARC) and
-          innerwear (Rs 95,000 Cr, Ken Research) figures cover the whole market. Scores are our judgement.
+        <p className="mt-4 rounded-2xl bg-panel p-3 text-xs leading-relaxed text-muted">
+          Women&apos;s market size covers only city women who exercise (activewear, ₹3,050–6,090 Cr); the kids&apos; (₹1,09,600 Cr, IMARC) and
+          innerwear (₹95,000 Cr, Ken Research) figures cover the whole market. Scores are our judgement.
         </p>
         <Source>{SOURCE}</Source>
       </Card>
@@ -120,8 +121,11 @@ export default function ScorerTab() {
       <Card title="Ranking" kicker={isDefault ? "Equal weights" : "With your weights"} icon={Trophy} accent="mint">
         <ol className="mb-4 space-y-2">
           {ranked.map((r) => (
-            <li key={r.cat} className="flex items-center gap-3 rounded-2xl bg-bg px-4 py-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold" style={{ background: r.fill }}>
+            <li key={r.cat} className="flex items-center gap-3 rounded-2xl bg-panel px-4 py-3">
+              <span
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold ${r.cat === "Innerwear" ? "text-ink" : "text-white"}`}
+                style={{ background: r.fill }}
+              >
                 {rankOf(r.total)}
               </span>
               <span className="flex-1 font-semibold">{r.cat}</span>
@@ -133,12 +137,12 @@ export default function ScorerTab() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={ranked} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
               <XAxis type="number" hide domain={[0, Math.max(1, top)]} />
-              <YAxis type="category" dataKey="cat" width={80} tickLine={false} axisLine={false} tick={{ fill: "#2E2A3B", fontSize: 13 }} />
+              <YAxis type="category" dataKey="cat" width={80} tickLine={false} axisLine={false} tick={{ fill: "#304B7D", fontSize: 13 }} />
               <Bar dataKey="total" radius={[0, 10, 10, 0]} barSize={26} isAnimationActive={false}>
                 {ranked.map((r) => (
                   <Cell key={r.cat} fill={r.fill} />
                 ))}
-                <LabelList dataKey="total" position="right" style={{ fill: "#2E2A3B", fontSize: 13, fontWeight: 600 }} />
+                <LabelList dataKey="total" position="right" style={{ fill: "#304B7D", fontSize: 13, fontWeight: 600 }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>

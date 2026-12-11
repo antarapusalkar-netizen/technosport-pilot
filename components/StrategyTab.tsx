@@ -1,7 +1,7 @@
 "use client";
 
 import { ClipboardList, Search, Package, TrendingUp, Flag, DoorOpen, Sparkles, CircleAlert, Check as CheckIcon } from "lucide-react";
-import { Card, Check, MiniProgress, Segmented, Source, inputClass } from "./ui";
+import { Card, Check, MiniProgress, Segmented, Source, inputClass, PageHeader } from "./ui";
 import { TestResult, YesNo, useStore } from "@/lib/store";
 import NextStepCard from "./NextStepCard";
 
@@ -53,7 +53,7 @@ export function phase2Items(xsGo: boolean, styles: YesNo): P2Item[] {
   items.push(
     { key: "racks", label: "Set up women's racks and size guides at the hero retailers" },
     { key: "train", label: "Train fit-check staff in the pilot stores" },
-    { key: "exchange", label: "Start free size exchange on pieces above Rs 999" }
+    { key: "exchange", label: "Start free size exchange on pieces above ₹999" }
   );
   return items;
 }
@@ -65,8 +65,8 @@ function Timeline({ stages, fraction }: { stages: { label: string; done: boolean
         <span className="text-sm font-semibold">Pilot progress</span>
         <span className="text-xs text-muted">{Math.round(fraction * 100)}% of steps done</span>
       </div>
-      <div className="relative mx-3 h-2 rounded-full bg-bg">
-        <div className="absolute inset-y-0 left-0 rounded-full bg-lavender transition-all" style={{ width: `${fraction * 100}%` }} />
+      <div className="relative mx-3 h-2 rounded-full bg-panel">
+        <div className="absolute inset-y-0 left-0 rounded-full bg-orange transition-all" style={{ width: `${fraction * 100}%` }} />
         {stages.map((s, i) => (
           <div
             key={s.label}
@@ -75,7 +75,7 @@ function Timeline({ stages, fraction }: { stages: { label: string; done: boolean
           >
             <span
               className={`flex h-6 w-6 items-center justify-center rounded-full ring-4 ring-white ${
-                s.done ? "bg-mint" : fraction * (stages.length - 1) >= i ? "bg-lavender" : "bg-bg ring-ink/10"
+                s.done ? "bg-navy text-white" : fraction * (stages.length - 1) >= i ? "bg-orange" : "bg-panel ring-ink/10"
               }`}
             >
               {s.done && <CheckIcon className="h-3.5 w-3.5" aria-hidden />}
@@ -134,10 +134,11 @@ export default function StrategyTab() {
       ? { tone: "bg-mint", head: "SCALE", text: "All own stores, marketplaces, more retailers" }
       : passes.length >= 3
       ? { tone: "bg-peach", head: "FIX", text: "Fix what failed, run 60 more days" }
-      : { tone: "bg-coral", head: "STOP", text: "At most about Rs 2.7 lakh was at risk" };
+      : { tone: "bg-coral", head: "STOP", text: "At most about ₹2.7 lakh was at risk" };
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
+      <PageHeader kicker="The 90-day plan" title="Test first, then bet on stock" />
       <Timeline stages={stages} fraction={fraction} />
       <NextStepCard />
 
@@ -184,11 +185,11 @@ export default function StrategyTab() {
             ({i + 1}) {t}
           </Check>
         ))}
-        <div className={`mt-3 rounded-2xl p-4 text-sm ${xsGo ? "bg-mint" : "bg-bg"}`} aria-live="polite">
+        <div className={`mt-3 rounded-2xl p-4 text-sm ${xsGo ? "bg-mint" : "bg-panel"}`} aria-live="polite">
           <div className="text-xs text-muted">{xsCount} of 4 signals ticked</div>
           <div className="mt-1 font-semibold">
             {xsGo
-              ? "Make XS: about 350 pieces on 2–3 bestselling leggings (about Rs 0.9–1.3 lakh at cost)"
+              ? "Make XS: about 350 pieces on 2–3 bestselling leggings (about ₹0.9–1.3 lakh at cost)"
               : "Skip XS for now: put the effort into fit info"}
           </div>
           {xsGo && <Source>{PLAN_SRC} (team estimate)</Source>}
@@ -245,7 +246,7 @@ export default function StrategyTab() {
         ))}
         <Source>{PLAN_SRC}</Source>
 
-        <div className="mt-5 rounded-2xl bg-bg p-4">
+        <div className="mt-5 rounded-2xl bg-panel p-4">
           <p className="mb-2 text-sm font-medium">Day-60 gate: Is everything live by day 60?</p>
           <Segmented<YesNo>
             label="Everything live by day 60"
@@ -281,7 +282,7 @@ export default function StrategyTab() {
           {TESTS.map((t, i) => {
             const r = st.tests[i];
             return (
-              <li key={t.name} className="rounded-2xl bg-bg p-4">
+              <li key={t.name} className="rounded-2xl bg-panel p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="text-sm font-semibold">
@@ -319,7 +320,7 @@ export default function StrategyTab() {
             {passes.length} of 6 tests pass
             {notYet > 0 && <span className="text-ink/70">· provisional, {notYet} not read yet</span>}
           </div>
-          <div className="mt-1 text-3xl font-bold tracking-tight">{result.head}</div>
+          <div className="mt-1 text-3xl font-black tracking-tight">{result.head}</div>
           <div className="text-base">{result.text}</div>
           <div className="mt-3 border-t border-ink/10 pt-3 text-sm">
             <span className="font-medium">Why: </span>

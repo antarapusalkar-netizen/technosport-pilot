@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Ruler, Sparkles, Info, ExternalLink, Heart } from "lucide-react";
-import { Card, Source, inputClass } from "./ui";
+import { Card, Source, inputClass, PageHeader } from "./ui";
 import { useStore } from "@/lib/store";
 import { HM_CHART, HM_SOURCE, HM_URL_LEGGINGS, HM_URL_TOPS, TS_CHART, TS_NOTE, TS_SOURCE, TS_URL, findSize, type Range } from "@/lib/sizeData";
 
@@ -28,6 +28,7 @@ export default function SizeCardTab() {
 
   return (
     <div className="space-y-5">
+      <PageHeader kicker="The fit gap" title="Help women judge the fit" />
       <div className="grid gap-5 lg:grid-cols-2">
         {/* H&M benchmark */}
         <Card title="Concept size card (benchmark: H&M)" kicker="Body measurements, cm" icon={Ruler} accent="lavender">
@@ -46,7 +47,7 @@ export default function SizeCardTab() {
                   const xs = r.size === "XS";
                   const hit = result?.sizes.includes(r.size);
                   return (
-                    <tr key={r.size} className={`${xs ? "bg-peach" : "border-t border-ink/5"} ${hit ? "outline outline-2 -outline-offset-2 outline-[#8E7FD6]" : ""}`}>
+                    <tr key={r.size} className={`${xs ? "bg-peach" : "border-t border-ink/5"} ${hit ? "outline outline-2 -outline-offset-2 outline-[#E18D3D]" : ""}`}>
                       <td className="rounded-l-xl px-2 py-2.5 font-semibold">{r.size}</td>
                       <td className="px-2 py-2.5">{fmt(r.bust)}</td>
                       <td className="px-2 py-2.5">{fmt(r.waist)}</td>
@@ -80,7 +81,7 @@ export default function SizeCardTab() {
 
         {/* TechnoSport today */}
         <Card title="TechnoSport today: women's tights" kicker="Garment measurements, cm" icon={Info} accent="peach">
-          <div className="mb-3 inline-flex rounded-full bg-bg px-3 py-1 text-xs font-medium">Range: S to XXL, no XS</div>
+          <div className="mb-3 inline-flex rounded-full bg-panel px-3 py-1 text-xs font-medium">Range: S to XXL, no XS</div>
           <Source>our website audit, technosport.in, 18 Nov 2026</Source>
           <div className="-mx-1 mt-3 overflow-x-auto">
             <table className="w-full min-w-[290px] text-sm">
@@ -150,7 +151,7 @@ export default function SizeCardTab() {
           {result && (
             <div className={`rounded-3xl p-5 ${xsBest ? "bg-peach" : "bg-mint"}`}>
               <div className="text-xs text-muted">Closest size on the benchmark chart</div>
-              <div className="mt-1 text-3xl font-bold tracking-tight">
+              <div className="mt-1 text-3xl font-black tracking-tight">
                 {result.sizes.join(" or ")}
               </div>
               {result.sizes.length > 1 && <div className="text-sm">You are on the line between sizes.</div>}

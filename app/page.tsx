@@ -76,7 +76,7 @@ function DataButtons() {
     flash("Reset");
   };
 
-  const btn = "inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-medium ring-1 ring-ink/10 transition hover:bg-lavender/40";
+  const btn = "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink ring-1 ring-ink/20 transition hover:bg-panel";
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span role="status" className="text-xs text-muted">
@@ -128,39 +128,57 @@ function App() {
 
   const current = TABS.find((t) => t.id === tab)!;
 
+  useEffect(() => {
+    document.querySelector('nav [aria-current="page"]')?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [tab]);
+
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="mx-auto w-full max-w-6xl px-4 pt-8 pb-4 sm:pt-10">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <header className="mx-auto w-full max-w-6xl px-4 pt-6 pb-4 sm:pt-8">
+        <div className="hidden items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-ink sm:flex">
+          <span>MESA Business Strategy Lab</span>
+          <span>Milind Mali · Antara Pusalkar</span>
+          <span>Demo Day</span>
+        </div>
+        <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="text-xs font-medium uppercase tracking-widest text-muted">TechnoSport · MESA Strategy Lab</div>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Women&apos;s Pilot Tracker</h1>
-            <p className="mt-1 text-sm text-muted sm:text-base">Women&apos;s activewear first: a 90-day test before betting on stock</p>
+            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink sm:hidden">MESA Business Strategy Lab</div>
+            <h1 className="mt-1 text-[2.1rem] font-black leading-[1.02] tracking-tight text-ink sm:text-5xl">Women&apos;s Pilot Tracker</h1>
+            <p className="mt-2 text-sm font-semibold text-ink/80 sm:text-base">Women&apos;s activewear first: a 90-day test before betting on stock</p>
           </div>
           <DataButtons />
         </div>
       </header>
 
-      <nav className="sticky top-0 z-[1100] border-b border-ink/5 bg-bg/90 backdrop-blur" aria-label="Sections">
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] lg:gap-2 lg:px-4">
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => goTo(t.id)}
-                aria-current={active ? "page" : undefined}
-                className={`flex shrink-0 flex-col items-center gap-1 whitespace-nowrap rounded-2xl px-3 py-2 text-[11px] font-medium transition sm:text-xs lg:flex-row lg:gap-2 lg:px-4 lg:text-sm ${
-                  active ? "bg-lavender text-ink" : "text-muted hover:bg-white hover:text-ink"
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="lg:hidden">{t.short}</span>
-                <span className="hidden lg:inline">{t.label}</span>
-              </button>
-            );
-          })}
+      <nav className="sticky top-0 z-[1100] bg-bg/95 backdrop-blur" aria-label="Sections">
+        <div className="mx-auto max-w-6xl overflow-x-auto px-4 [scrollbar-width:none]">
+          <div className="relative flex min-w-max items-center gap-5 py-3 lg:min-w-0 lg:justify-between">
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t-2 border-dashed border-ink/15" aria-hidden />
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              const active = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => goTo(t.id)}
+                  aria-current={active ? "page" : undefined}
+                  className="relative z-10 flex items-center gap-1.5 whitespace-nowrap bg-bg px-1.5 py-1"
+                >
+                  {active ? (
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange text-white">
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                  ) : (
+                    <span className="h-2.5 w-2.5 rounded-full bg-steel" aria-hidden />
+                  )}
+                  <span className={active ? "text-base font-extrabold text-ink" : "text-sm font-semibold text-muted hover:text-ink"}>
+                    <span className="lg:hidden">{t.short}</span>
+                    <span className="hidden lg:inline">{t.label}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </nav>
 
@@ -186,7 +204,7 @@ function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-ink/5">
+      <footer className="mt-10 border-t-2 border-dashed border-ink/15">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
           MVP by Antara Pusalkar and Milind Mali, MESA School of Business.
         </div>
