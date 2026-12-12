@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Nunito } from "next/font/google";
+import { Montserrat, Open_Sans } from "next/font/google";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800", "900"], variable: "--font-nunito" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-caveat" });
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-montserrat" });
+const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-opensans" });
 
 export const metadata: Metadata = {
   title: "TechnoSport Women's Pilot Tracker",
@@ -16,7 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${nunito.variable} ${caveat.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${montserrat.variable} ${openSans.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

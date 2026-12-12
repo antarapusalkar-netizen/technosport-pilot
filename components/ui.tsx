@@ -28,14 +28,14 @@ export function Card({
   lockedText?: string;
 }) {
   const chip = {
-    lavender: "bg-navy text-white",
-    peach: "bg-orange text-white",
+    lavender: "bg-orange text-white",
+    peach: "bg-navy text-white",
     mint: "bg-mint text-ink",
     coral: "bg-coral text-ink",
   }[accent ?? "lavender"];
   return (
     <section
-      className={`relative rounded-[22px] bg-white p-5 shadow-[4px_4px_0_0_rgba(48,75,125,0.10)] ring-1 ring-ink/15 sm:p-6 ${className}`}
+      className={`relative border-t-[3px] border-black bg-white p-5 shadow-[0_1px_4px_rgba(0,0,0,0.12)] sm:p-6 ${className}`}
     >
       {(title || kicker) && (
         <header className="mb-4 flex items-center gap-3">
@@ -67,19 +67,19 @@ export function PageHeader({ kicker, title, hand }: { kicker: string; title: str
   return (
     <div className="mb-6">
       <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-orange-ink sm:text-sm">{kicker}</div>
-      <h2 className="mt-1 max-w-3xl text-[1.7rem] font-black leading-[1.1] tracking-tight text-ink sm:text-4xl">{title}</h2>
-      {hand && <p className="mt-2 font-hand text-2xl text-orange-ink sm:text-3xl">{hand}</p>}
+      <h2 className="mt-1 max-w-3xl text-[1.6rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl">{title}</h2>
+      {hand && <p className="mt-2 max-w-3xl text-base text-ink/80 sm:text-lg">{hand}</p>}
     </div>
   );
 }
 
-/** Deck-style "→ Fix: ..." pill. */
-export function FixPill({ children }: { children: React.ReactNode }) {
+/** Deck-style black banner: red caps label on the left, white text on the right. */
+export function Callout({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-start gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-orange-ink shadow-sm ring-1 ring-ink/5">
-      <span aria-hidden>→</span>
-      <span>{children}</span>
-    </span>
+    <div className="flex flex-col gap-2 bg-black px-5 py-4 text-white sm:flex-row sm:items-center sm:gap-6">
+      <div className="shrink-0 text-xs font-extrabold uppercase tracking-[0.12em] text-orange sm:w-44">{label}</div>
+      <div className="text-sm font-semibold sm:text-right sm:text-base sm:flex-1">{children}</div>
+    </div>
   );
 }
 
@@ -98,7 +98,7 @@ export function Check({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#E18D3D]"
+        className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#EC5043]"
       />
       <span className={checked ? "text-muted line-through decoration-muted/50" : ""}>{children}</span>
     </label>
@@ -141,7 +141,7 @@ export function Segmented<T extends string>({
 }
 
 export const inputClass =
-  "block w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-[#E18D3D] focus:outline-none focus:ring-4 focus:ring-orange/20";
+  "block w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-[#EC5043] focus:outline-none focus:ring-4 focus:ring-orange/20";
 
 export function MiniProgress({ done, total }: { done: number; total: number }) {
   const pct = total ? Math.round((done / total) * 100) : 0;

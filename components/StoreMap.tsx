@@ -48,9 +48,9 @@ export default function StoreMap({
             center={[c.lat, c.lng]}
             radius={5 + 4 * Math.sqrt(n)}
             pathOptions={{
-              color: pilot ? "#B9631F" : "#304B7D",
+              color: pilot ? "#C9372B" : "#1E1E1E",
               weight: pilot ? 3 : 1.5,
-              fillColor: pilot ? "#E18D3D" : "#304B7D",
+              fillColor: pilot ? "#EC5043" : "#1E1E1E",
               fillOpacity: pilot ? 0.95 : 0.45,
             }}
             eventHandlers={{ click: () => onSelect(c.slug) }}

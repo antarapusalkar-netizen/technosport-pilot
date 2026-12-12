@@ -143,7 +143,7 @@ function App() {
         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink sm:hidden">MESA Business Strategy Lab</div>
-            <h1 className="mt-1 text-[2.1rem] font-black leading-[1.02] tracking-tight text-ink sm:text-5xl">Women&apos;s Pilot Tracker</h1>
+            <h1 className="mt-1 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"><span className="text-orange">Women&apos;s</span> Pilot Tracker</h1>
             <p className="mt-2 text-sm font-semibold text-ink/80 sm:text-base">Women&apos;s wear first: a 180-day plan, one pilot, one scale-or-stop decision</p>
           </div>
           <DataButtons />

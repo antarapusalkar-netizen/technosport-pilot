@@ -1,7 +1,7 @@
 "use client";
 
-import { Building2, MessagesSquare, TrendingUp, Quote } from "lucide-react";
-import { Card, FixPill, PageHeader, Source } from "./ui";
+import { Building2, TrendingUp, Quote } from "lucide-react";
+import { Callout, Card, PageHeader, Source } from "./ui";
 
 // Everything on this tab is worded and numbered as in our Demo Day deck. Nothing new is invented here.
 const DECK = "our Demo Day deck, 14 Dec 2026";
@@ -17,7 +17,7 @@ const GAPS: Gap[] = [
     tone: "blue",
     evidence: (
       <div>
-        <div className="text-3xl font-black text-ink">13–20%</div>
+        <div className="font-display text-4xl font-extrabold text-orange">13–20%</div>
         <div className="text-sm">Women&apos;s share of listings across key marketplaces.</div>
       </div>
     ),
@@ -30,11 +30,11 @@ const GAPS: Gap[] = [
     evidence: (
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <div className="text-2xl font-black text-ink">1.3K+</div>
+          <div className="inline-block bg-black px-2 py-0.5 font-display text-2xl font-extrabold text-white">1.3K+</div>
           <div className="text-sm">reviews on the men&apos;s bestseller (Amazon)</div>
         </div>
         <div>
-          <div className="text-2xl font-black text-orange-ink">&lt;200</div>
+          <div className="inline-block bg-orange px-2 py-0.5 font-display text-2xl font-extrabold text-white">&lt;200</div>
           <div className="text-sm">reviews on the most-reviewed women&apos;s SKU (Amazon)</div>
         </div>
       </div>
@@ -45,33 +45,30 @@ const GAPS: Gap[] = [
     tag: "Product confidence",
     gap: "Need stronger size guidance, fit information, imagery and customer feedback.",
     tone: "blue",
-    evidence: <div className="text-sm">Women need confidence in how a product fits and performs before purchasing.</div>,
+    evidence: <div className="text-sm"><div className="mb-1 font-display text-xl font-extrabold">Fit. Sizing. Performance.</div>Women need confidence in how a product fits and performs before purchasing.</div>,
   },
 ];
 
 function Stat({ big, small, tone = "bg-panel" }: { big: string; small: string; tone?: string }) {
   return (
     <div className={`rounded-2xl p-4 ${tone}`}>
-      <div className={`font-black text-ink ${big.length > 9 ? "text-lg sm:text-xl xl:text-2xl" : "whitespace-nowrap text-xl sm:text-3xl"}`}>{big}</div>
+      <div className={`font-display font-extrabold ${big.startsWith("₹") || big.includes("%") ? "text-orange" : "text-ink"} ${big.length > 9 ? "text-xl sm:text-2xl" : "whitespace-nowrap text-xl sm:text-3xl"}`}>{big}</div>
       <div className="text-sm">{small}</div>
     </div>
   );
 }
 
 function GapPanel({ g }: { g: Gap }) {
-  const blue = g.tone === "blue";
   return (
-    <section className={`flex flex-col rounded-[22px] p-5 sm:p-6 ${blue ? "bg-panel" : "bg-sand"}`}>
-      <span
-        className={`self-start rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white ${
-          blue ? "bg-navy" : "bg-orange"
-        }`}
-      >
-        {g.n} · {g.tag}
+    <section className="flex flex-col border-t-[3px] border-black bg-white p-5 shadow-[0_1px_4px_rgba(0,0,0,0.12)] sm:p-6">
+      <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">
+        {g.n} - {g.tag}
       </span>
-      <div className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">The gap</div>
-      <h3 className="mt-1 text-lg font-extrabold leading-snug text-ink">{g.gap}</h3>
-      <div className="mt-4 rounded-2xl bg-white/70 p-4">{g.evidence}</div>
+      <div className="mt-4 flex-1">{g.evidence}</div>
+      <div className="mt-4 border-l-[3px] border-orange pl-3">
+        <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">The gap</div>
+        <p className="mt-0.5 text-sm">{g.gap}</p>
+      </div>
       <Source>{DECK}</Source>
     </section>
   );
@@ -108,76 +105,80 @@ export default function ProblemTab() {
             <Stat big="3 / 16" small="respondents aware of TechnoSport's women's wear" tone="bg-sand" />
           </div>
           <p className="mt-1 text-[11px] text-muted">3 / 16: {SURVEY}</p>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <Stat big="₹8,500–12,000 Cr" small="women's activewear market, 2025" />
             <Stat big="₹13,000–24,000 Cr" small="market by FY2030 (estimated range)" />
           </div>
-          <p className="mt-3 text-sm">
-            <b>~9–15%</b> implied market CAGR, 2025–FY2030. Women&apos;s wear already contributes to the business; a growing market and low
-            consumer awareness make it a stronger revenue driver to build.
+          <p className="mt-3 border-l-[3px] border-orange pl-3 text-sm">
+            <b className="font-display text-xl font-extrabold text-orange">~9–15%</b> implied market CAGR, 2025–FY2030.
+          </p>
+          <p className="mt-2 text-sm">
+            Women&apos;s wear already contributes to the business; a growing market and low consumer awareness make it a stronger revenue driver to
+            build.
           </p>
           <Source>{DECK}</Source>
         </Card>
       </div>
 
-      <Card title="What our research found" kicker="76 surveys, 1 store visit, 10 shopper conversations, plus an audit" icon={MessagesSquare} accent="lavender">
+      <section className="bg-black p-5 text-white sm:p-6">
+        <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">What our research found</div>
+        <h3 className="mt-1 text-2xl font-extrabold">What we did.</h3>
+        <p className="mb-4 text-sm text-white/80">76 surveys, 1 store visit, 10 shopper conversations, and an audit of ads, posts, marketplaces and quick commerce.</p>
         <div className="grid gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl bg-panel p-4">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">01 · Consumers</div>
-            <div className="mt-1 text-3xl font-black text-ink">12 of 16</div>
+          <div className="border-t border-white/25 pt-3 lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">01 · Consumers</div>
+            <div className="mt-1 font-display text-3xl font-extrabold text-white">12 of 16</div>
             <div className="text-sm">people who know TechnoSport see it as a men&apos;s-only brand.</div>
-            <ul className="mt-2 space-y-0.5 text-xs text-muted">
+            <ul className="mt-2 space-y-0.5 text-xs text-white/70">
               <li>76 surveyed: 32 women, 44 men</li>
               <li>16 know the brand: 3 women, 13 men</li>
               <li>4 know it also sells women&apos;s, kids or innerwear (women&apos;s 3 · innerwear 1 · kids 0)</li>
             </ul>
-            <p className="mt-2 text-[11px] text-muted">{SURVEY}</p>
+            <p className="mt-2 text-[11px] text-white/60">{SURVEY}</p>
           </div>
-          <div className="rounded-2xl bg-panel p-4">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">02 · The store floor</div>
-            <div className="mt-1 text-3xl font-black text-ink">8 of 10</div>
+          <div className="border-t border-white/25 pt-3 lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">02 · The store floor</div>
+            <div className="mt-1 font-display text-3xl font-extrabold text-white">8 of 10</div>
             <div className="text-sm">male shoppers said the women in their life don&apos;t choose TechnoSport for athleisure.</div>
             <div className="mt-2 space-y-1.5 text-xs">
               <p className="flex gap-1.5">
-                <Quote className="h-3.5 w-3.5 shrink-0 text-orange-ink" aria-hidden />
+                <Quote className="h-3.5 w-3.5 shrink-0 text-orange" aria-hidden />
                 <span>XS isn&apos;t available for women, and many women who come in ask for it. (Salesperson)</span>
               </p>
               <p className="flex gap-1.5">
-                <Quote className="h-3.5 w-3.5 shrink-0 text-orange-ink" aria-hidden />
+                <Quote className="h-3.5 w-3.5 shrink-0 text-orange" aria-hidden />
                 <span>Most of our footfall is men. (Store manager)</span>
               </p>
             </div>
-            <p className="mt-2 text-[11px] text-muted">{SURVEY}</p>
+            <p className="mt-2 text-[11px] text-white/60">{SURVEY}</p>
           </div>
-          <div className="rounded-2xl bg-panel p-4">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">03 · Online presence</div>
+          <div className="border-t border-white/25 pt-3 lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">03 · Online presence</div>
             <ul className="mt-1 space-y-2 text-sm">
               <li>
-                <b className="text-lg font-black">10 of 74</b> live Meta ads are for women&apos;s wear (4 kids&apos;, none innerwear).
+                <b className="font-display text-lg font-extrabold text-orange">10 of 74</b> live Meta ads are for women&apos;s wear (4 kids&apos;, none innerwear).
               </li>
               <li>
-                <b className="text-lg font-black">6 of 90</b> recent Instagram posts feature women&apos;s wear.
+                <b className="font-display text-lg font-extrabold text-orange">6 of 90</b> recent Instagram posts feature women&apos;s wear.
               </li>
               <li>
-                <b className="text-lg font-black">13–20%</b> women&apos;s wear listed across five marketplaces.
+                <b className="font-display text-lg font-extrabold text-orange">13–20%</b> women&apos;s wear listed across five marketplaces.
               </li>
               <li>
-                <b className="text-lg font-black">2 SKUs</b> found on quick commerce; one sold out.
+                <b className="font-display text-lg font-extrabold text-orange">2 SKUs</b> found on quick commerce; one sold out.
               </li>
             </ul>
           </div>
         </div>
-        <Source>{DECK}</Source>
-      </Card>
+        <p className="mt-3 text-[11px] text-white/60">Source: {DECK}</p>
+      </section>
 
       <div className="grid items-stretch gap-4 lg:grid-cols-3">
         {GAPS.map((g) => (
           <GapPanel key={g.n} g={g} />
         ))}
       </div>
-      <div className="text-center">
-        <FixPill>What needs to change: make the women&apos;s range easier to find, evaluate and trust before investing further.</FixPill>
-      </div>
+      <Callout label="What needs to change">Make the women&apos;s range easier to find, evaluate and trust before investing further.</Callout>
     </div>
   );
 }

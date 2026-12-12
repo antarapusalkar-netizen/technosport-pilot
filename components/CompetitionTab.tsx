@@ -1,7 +1,7 @@
 "use client";
 
-import { Compass, Ruler, IndianRupee, LayoutGrid, Eye } from "lucide-react";
-import { Card, Source, PageHeader } from "./ui";
+import { Ruler, IndianRupee, LayoutGrid, Eye } from "lucide-react";
+import { Source, PageHeader } from "./ui";
 
 // Worded and numbered as in our Demo Day deck (14 Dec 2026).
 const DECK = "our Demo Day deck, 14 Dec 2026";
@@ -32,13 +32,13 @@ export default function CompetitionTab() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {RIVALS.map((r) => (
-          <section key={r.brand} className="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
-            <h3 className="text-lg font-semibold">{r.brand}</h3>
+          <section key={r.brand} className="border-t-[3px] border-black bg-panel p-5">
+            <h3 className="text-lg font-extrabold uppercase">{r.brand}</h3>
             <div className="mt-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">{r.position}</div>
             <p className="mt-2 text-sm">{r.line}</p>
-            <div className="mt-4 rounded-2xl bg-panel p-4">
-              <div className="text-3xl font-black text-ink">{r.price}</div>
-              <div className="text-sm">avg. price point</div>
+            <div className="mt-4 flex items-baseline gap-2">
+              <div className="font-display text-3xl font-extrabold text-ink">{r.price}</div>
+              <div className="text-xs text-muted">avg. price point</div>
             </div>
           </section>
         ))}
@@ -46,23 +46,26 @@ export default function CompetitionTab() {
       <p className="text-xs text-muted">{PRICE_NOTE}</p>
       <Source>{DECK}</Source>
 
-      <Card title="The whitespace for TechnoSport" kicker="Where it can win" icon={Compass} accent="mint">
-        <div className="grid gap-3 sm:grid-cols-2">
+      <section className="bg-black p-5 text-white sm:p-6">
+        <div className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">The whitespace for TechnoSport</div>
+        <div className="grid gap-4 sm:grid-cols-2">
           {WHITESPACE.map((w) => {
             const Icon = w.icon;
             return (
-              <div key={w.title} className="flex gap-3 rounded-2xl bg-mint/50 p-4 text-sm">
-                <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <div key={w.title} className="flex gap-3 text-sm">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange">
+                  <Icon className="h-4 w-4" aria-hidden />
+                </span>
                 <div>
-                  <div className="font-semibold">{w.title}</div>
-                  <div>{w.line}</div>
+                  <div className="font-bold">{w.title}</div>
+                  <div className="text-white/80">{w.line}</div>
                 </div>
               </div>
             );
           })}
         </div>
-        <Source>{DECK}</Source>
-      </Card>
+        <p className="mt-4 text-[11px] text-white/60">Source: {DECK}</p>
+      </section>
     </div>
   );
 }

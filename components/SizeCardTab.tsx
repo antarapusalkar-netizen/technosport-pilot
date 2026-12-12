@@ -43,7 +43,7 @@ export default function SizeCardTab() {
                   const xs = r.size === "XS";
                   const hit = result?.sizes.includes(r.size);
                   return (
-                    <tr key={r.size} className={`${xs ? "bg-peach" : "border-t border-ink/5"} ${hit ? "outline outline-2 -outline-offset-2 outline-[#E18D3D]" : ""}`}>
+                    <tr key={r.size} className={`${xs ? "bg-peach" : "border-t border-ink/5"} ${hit ? "outline outline-2 -outline-offset-2 outline-[#EC5043]" : ""}`}>
                       <td className="rounded-l-xl px-2 py-2.5 font-semibold">{r.size}</td>
                       <td className="px-2 py-2.5">{fmt(r.bust)}</td>
                       <td className="px-2 py-2.5">{fmt(r.waist)}</td>

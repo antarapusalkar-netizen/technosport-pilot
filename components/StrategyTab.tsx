@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, Package, Megaphone, Flag, Sparkles, Check as CheckIcon, Boxes } from "lucide-react";
-import { Card, Check, MiniProgress, Segmented, Source, inputClass, PageHeader } from "./ui";
+import { Callout, Card, Check, MiniProgress, Segmented, Source, inputClass, PageHeader } from "./ui";
 import { Decision, useStore } from "@/lib/store";
 import { P1, P2, P3, P4, PLAN_SRC, Group } from "@/lib/plan";
 import NextStepCard from "./NextStepCard";
@@ -54,11 +54,10 @@ function Objective({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Outcome({ children }: { children: React.ReactNode }) {
+function Outcome({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="mt-4 rounded-2xl bg-panel p-4 text-sm">
-      <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">Phase outcome</div>
-      <div className="mt-1 font-semibold">{children}</div>
+    <div className="mt-4">
+      <Callout label={label}>{children}</Callout>
     </div>
   );
 }
@@ -160,10 +159,10 @@ export default function StrategyTab() {
             <span className="text-muted">×</span>
             <span><b className="text-2xl font-black">500</b> units per SKU per EBO</span>
             <span className="text-muted">=</span>
-            <span><b className="text-2xl font-black text-orange-ink">7,500</b> units</span>
+            <span className="bg-orange px-2 py-1 text-white"><b className="font-display text-2xl font-extrabold">7,500</b> units</span>
           </div>
         </div>
-        <Outcome>{P2.outcome}</Outcome>
+        <Outcome label="Phase 2 outcome">{P2.outcome}</Outcome>
         <Source>{PLAN_SRC}</Source>
       </Card>
 
@@ -180,7 +179,7 @@ export default function StrategyTab() {
             ))}
           </ul>
         </div>
-        <Outcome>{P3.outcome}</Outcome>
+        <Outcome label="Phase 3 outcome">{P3.outcome}</Outcome>
         <Source>{PLAN_SRC}</Source>
       </Card>
 
@@ -195,23 +194,25 @@ export default function StrategyTab() {
         ))}
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-mint/60 p-4 text-sm">
-            <div className="font-bold">Path 01 · Scale. Products that:</div>
+          <div className="border-2 border-orange bg-white p-4 text-sm">
+            <div className="font-display font-extrabold text-orange-ink">PATH 01 - SCALE</div>
+            <div className="mt-1 font-semibold text-muted">Products that:</div>
             <ul className="mt-1 space-y-0.5">
               {P4.scale.map((x) => (
                 <li key={x}>• {x}</li>
               ))}
             </ul>
-            <div className="mt-2 font-semibold">Decision: expand winning products across more outlets and channels.</div>
+            <div className="-mx-4 -mb-4 mt-3 bg-orange px-4 py-3 font-bold text-white">Decision: expand winning products across more outlets and channels.</div>
           </div>
-          <div className="rounded-2xl bg-coral/60 p-4 text-sm">
-            <div className="font-bold">Path 02 · Discontinue. Products that:</div>
+          <div className="border-t-[6px] border-[#555] bg-coral p-4 text-sm">
+            <div className="font-display font-extrabold">PATH 02 - DISCONTINUE</div>
+            <div className="mt-1 font-semibold text-muted">Products that:</div>
             <ul className="mt-1 space-y-0.5">
               {P4.stop.map((x) => (
                 <li key={x}>• {x}</li>
               ))}
             </ul>
-            <div className="mt-2 font-semibold">Decision: stop further investment and redirect resources.</div>
+            <div className="-mx-4 -mb-4 mt-3 bg-black px-4 py-3 font-bold text-white">Decision: stop further investment and redirect resources.</div>
           </div>
         </div>
         <p className="mt-3 text-sm text-muted">{P4.rule}</p>

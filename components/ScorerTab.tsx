@@ -23,7 +23,7 @@ const MARKET: { cat: string; size: string; growth: string; note?: string }[] = [
 ];
 const DECISION: Record<(typeof CATS)[number], string> = { Women: "GO FIRST", Kids: "NEXT", Innerwear: "HOLD" };
 const SOURCE = "our scoring, MESA project, Dec 2026 (scores 1–3 are our judgement)";
-const FILL = ["#E18D3D", "#304B7D", "#C7CEDE"];
+const FILL = ["#EC5043", "#1E1E1E", "#C3C3C1"];
 
 export default function ScorerTab() {
   const { state, update } = useStore();
@@ -54,7 +54,7 @@ export default function ScorerTab() {
             s.weights = next;
           })
         }
-        className="w-24 accent-[#E18D3D]"
+        className="w-24 accent-[#EC5043]"
       />
       <span className="w-4 text-center font-semibold">{w[i]}</span>
     </div>
@@ -180,12 +180,12 @@ export default function ScorerTab() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={ranked} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
               <XAxis type="number" hide domain={[0, Math.max(1, top)]} />
-              <YAxis type="category" dataKey="cat" width={80} tickLine={false} axisLine={false} tick={{ fill: "#304B7D", fontSize: 13 }} />
+              <YAxis type="category" dataKey="cat" width={80} tickLine={false} axisLine={false} tick={{ fill: "#1E1E1E", fontSize: 13 }} />
               <Bar dataKey="total" radius={[0, 10, 10, 0]} barSize={26} isAnimationActive={false}>
                 {ranked.map((r) => (
                   <Cell key={r.cat} fill={r.fill} />
                 ))}
-                <LabelList dataKey="total" position="right" style={{ fill: "#304B7D", fontSize: 13, fontWeight: 600 }} />
+                <LabelList dataKey="total" position="right" style={{ fill: "#1E1E1E", fontSize: 13, fontWeight: 600 }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>

@@ -38,9 +38,9 @@ export default function RangeTab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={AUDIT.byType} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
                 <XAxis type="number" hide domain={[0, "dataMax"]} />
-                <YAxis type="category" dataKey="type" width={88} tickLine={false} axisLine={false} tick={{ fill: "#304B7D", fontSize: 13 }} />
-                <Bar dataKey="count" fill="#304B7D" radius={[0, 10, 10, 0]} barSize={24} isAnimationActive={false}>
-                  <LabelList dataKey="count" position="right" style={{ fill: "#304B7D", fontSize: 13, fontWeight: 600 }} />
+                <YAxis type="category" dataKey="type" width={88} tickLine={false} axisLine={false} tick={{ fill: "#1E1E1E", fontSize: 13 }} />
+                <Bar dataKey="count" fill="#1E1E1E" radius={[0, 10, 10, 0]} barSize={24} isAnimationActive={false}>
+                  <LabelList dataKey="count" position="right" style={{ fill: "#1E1E1E", fontSize: 13, fontWeight: 600 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
