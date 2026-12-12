@@ -7,13 +7,21 @@ import { useStore } from "@/lib/store";
 
 const CATS = ["Women", "Kids", "Innerwear"] as const;
 const CRITERIA: { name: string; scores: [number, number, number] }[] = [
-  { name: "Market size", scores: [1, 3, 3] },
-  { name: "Growth", scores: [2, 2, 2] },
+  { name: "Market size", scores: [2, 3, 3] },
+  { name: "Growth", scores: [3, 2, 3] },
   { name: "Margin (our assumption)", scores: [2, 1, 2] },
   { name: "Competition", scores: [2, 1, 1] },
   { name: "Brand fit", scores: [3, 2, 2] },
   { name: "Cost to test", scores: [3, 1, 1] },
 ];
+// Market size (2025) and growth a year, from our Insight Document, 12 Nov 2026.
+const MARKET_SOURCE = "our Insight Document, 12 Nov 2026";
+const MARKET: { cat: string; size: string; growth: string; note?: string }[] = [
+  { cat: "Women's activewear", size: "₹8,500–12,000 Cr", growth: "5.1%–15%" },
+  { cat: "Kids' wear (ages 5–16)", size: "₹55,000–65,000 Cr", growth: "3.0%–5.8%", note: "low confidence" },
+  { cat: "Adult innerwear (men's and women's)", size: "₹61,000–73,000 Cr", growth: "6.5%–9.7%" },
+];
+const DECISION: Record<(typeof CATS)[number], string> = { Women: "GO FIRST", Kids: "NEXT", Innerwear: "HOLD" };
 const SOURCE = "our scoring, MESA project, Dec 2026 (scores 1–3 are our judgement)";
 const FILL = ["#E18D3D", "#304B7D", "#C7CEDE"];
 
@@ -55,6 +63,33 @@ export default function ScorerTab() {
   return (
     <div className="space-y-5">
       <PageHeader kicker="Why women first, not kids or innerwear?" title="Score the three categories" hand="Smallest market, but the quickest and cheapest to try" />
+      <Card title="Market size and growth" kicker="The three categories, 2025" icon={Scale} accent="peach">
+        <div className="-mx-1 overflow-x-auto">
+          <table className="w-full min-w-[280px] text-sm">
+            <thead>
+              <tr className="text-left text-xs text-muted">
+                <th className="px-2 py-2 font-medium">Category</th>
+                <th className="px-2 py-2 font-medium">Market size, 2025</th>
+                <th className="px-2 py-2 font-medium">Growth a year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MARKET.map((m) => (
+                <tr key={m.cat} className="border-t border-ink/5">
+                  <td className="px-2 py-3 font-semibold">{m.cat}</td>
+                  <td className="whitespace-nowrap px-2 py-3">{m.size}</td>
+                  <td className="px-2 py-3">
+                    <span className="whitespace-nowrap">{m.growth}</span>
+                    {m.note && <span className="ml-1 text-xs text-muted">({m.note})</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Source>{MARKET_SOURCE}</Source>
+      </Card>
+
       <Card title="Which category first?" kicker="Score 1–3 per criterion, times its weight" icon={Scale} accent="lavender">
         <div className="-mx-1 overflow-x-auto">
           <table className="w-full min-w-[280px] text-sm">
@@ -112,8 +147,9 @@ export default function ScorerTab() {
           </button>
         </div>
         <p className="mt-4 rounded-2xl bg-panel p-3 text-xs leading-relaxed text-muted">
-          Women&apos;s market size covers only city women who exercise (activewear, ₹3,050–6,090 Cr); the kids&apos; (₹1,09,600 Cr, IMARC) and
-          innerwear (₹95,000 Cr, Ken Research) figures cover the whole market. Scores are our judgement.
+          Scored on the midpoint of each range above. Size: 3 = over ₹50,000 Cr, 2 = ₹10,000–50,000 Cr, 1 = under ₹10,000 Cr. Growth: 3 =
+          over 6%, 2 = 4–6%, 1 = under 4% a year. Margin scores are our assumption. Within women&apos;s activewear, our focus segment is city
+          women who work out: ₹3,050–6,090 Cr a year.
         </p>
         <Source>{SOURCE}</Source>
       </Card>
@@ -129,6 +165,13 @@ export default function ScorerTab() {
                 {rankOf(r.total)}
               </span>
               <span className="flex-1 font-semibold">{r.cat}</span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide ${
+                  r.cat === "Women" ? "bg-orange text-white" : r.cat === "Kids" ? "ring-1 ring-ink/40" : "bg-ink text-white"
+                }`}
+              >
+                {DECISION[r.cat]}
+              </span>
               <span className="font-bold">{r.total}</span>
             </li>
           ))}

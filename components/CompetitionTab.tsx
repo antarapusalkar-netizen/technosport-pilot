@@ -30,6 +30,9 @@ export default function CompetitionTab() {
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-lg font-semibold">{r.brand}</h3>
               {r.us && <span className="rounded-full bg-orange px-2 py-0.5 text-[11px] font-bold text-white">Us</span>}
+              {r.brand === "BlissClub" && (
+                <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">Indirect competitor</span>
+              )}
             </div>
             <div className="divide-y divide-ink/5">
               <Row label="Leggings listed" value={r.leggings} />

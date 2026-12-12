@@ -21,7 +21,13 @@ export const MRP = [
   { brand: "TechnoSport", min: 557, max: 683, us: true },
   { brand: "Decathlon", min: 799, max: 1299 },
   { brand: "Boldfit", min: 899, max: 1499 },
-  { brand: "BlissClub", min: 1299, max: 1499 },
+  { brand: "BlissClub", min: 1299, max: 1499, tag: "indirect competitor" },
+];
+
+// Two more rivals added 12 Dec 2026 (not in our survey; no awareness number for them).
+export const MRP_EXTRA = [
+  { brand: "HRX", min: 1399, max: 2199, tag: "not in our survey", source: "Myntra, seen 12 Dec 2026" },
+  { brand: "Cult", min: 1599, max: 3799, tag: "not in our survey", source: "cultstore.com, seen 12 Dec 2026" },
 ];
 
 // Colours read from technosport.in's women's category listings on 11 Dec 2026
