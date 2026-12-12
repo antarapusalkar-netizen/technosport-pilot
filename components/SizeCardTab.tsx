@@ -3,16 +3,12 @@
 import { useState } from "react";
 import { Ruler, Sparkles, Info, ExternalLink, Heart } from "lucide-react";
 import { Card, Source, inputClass, PageHeader } from "./ui";
-import { useStore } from "@/lib/store";
 import { HM_CHART, HM_SOURCE, HM_URL_LEGGINGS, HM_URL_TOPS, TS_CHART, TS_NOTE, TS_SOURCE, TS_URL, findSize, type Range } from "@/lib/sizeData";
 
 const fmt = ([a, b]: Range) => `${a}–${b}`;
 const LABEL = { bust: "Bust", waist: "Waist", hip: "Hip" } as const;
 
 export default function SizeCardTab() {
-  const { state } = useStore();
-  const xsTicked = state.strategy.xs.filter(Boolean).length;
-  const xsPass = xsTicked >= 2;
 
   // Body measurements stay on screen only; they are never saved or exported.
   const [m, setM] = useState({ bust: "", waist: "", hip: "" });
@@ -59,10 +55,11 @@ export default function SizeCardTab() {
             </table>
           </div>
           <div className="mt-3 rounded-2xl bg-peach/50 p-3 text-sm">
-            <b>XS (peach row): Proposed: only if the day-30 XS signals pass.</b>
+            <b>XS (peach row): TechnoSport doesn&apos;t make XS today.</b>
             <div className="mt-1 text-xs text-muted">
-              Right now in Tab 1: {xsTicked} of 4 XS signals ticked, {xsPass ? "XS passes the gate." : "XS does not pass yet."}
+              At the store visit a salesperson told us XS isn&apos;t available for women, and many women who come in ask for it.
             </div>
+            <Source>our Demo Day deck, 14 Dec 2026</Source>
           </div>
           <p className="mt-3 text-xs text-muted">
             H&amp;M labels bust as &ldquo;chest&rdquo; and hip as &ldquo;low hip&rdquo;. Waist and hip are the same in H&amp;M&apos;s leggings guide.
@@ -181,7 +178,7 @@ export default function SizeCardTab() {
               {xsBest && (
                 <p className="mt-4 flex items-start gap-2 rounded-2xl bg-white/70 p-3 text-sm">
                   <Heart className="mt-0.5 h-4 w-4 shrink-0" />
-                  TechnoSport doesn&apos;t make this size yet: this is the gap we&apos;re testing.
+                  TechnoSport doesn&apos;t make this size yet: this is the size gap our research found.
                 </p>
               )}
             </div>

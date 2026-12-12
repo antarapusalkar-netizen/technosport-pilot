@@ -8,7 +8,7 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "-
 
 export const metadata: Metadata = {
   title: "TechnoSport Women's Pilot Tracker",
-  description: "Women's activewear first: a 90-day test before betting on stock. Student MVP, MESA School of Business.",
+  description: "Women's wear first: a 180-day plan, one pilot, one scale-or-stop decision. Student MVP, MESA School of Business.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

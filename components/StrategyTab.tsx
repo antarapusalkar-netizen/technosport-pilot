@@ -1,62 +1,10 @@
 "use client";
 
-import { ClipboardList, Search, Package, TrendingUp, Flag, DoorOpen, Sparkles, CircleAlert, Check as CheckIcon } from "lucide-react";
+import { Search, Package, Megaphone, Flag, Sparkles, Check as CheckIcon, Boxes } from "lucide-react";
 import { Card, Check, MiniProgress, Segmented, Source, inputClass, PageHeader } from "./ui";
-import { TestResult, YesNo, useStore } from "@/lib/store";
+import { Decision, useStore } from "@/lib/store";
+import { P1, P2, P3, P4, PLAN_SRC, Group } from "@/lib/plan";
 import NextStepCard from "./NextStepCard";
-
-const PLAN_SRC = "our pilot plan, MESA project, Dec 2026";
-
-export const DAY0 = [
-  "One owner at TechnoSport",
-  "3–5 own stores and 10–15 hero general-trade retailers",
-  "Sales by size and style",
-  "Return reasons",
-  "Cost sheet and lead time",
-];
-
-export const P1 = [
-  "Pick 3–5 own stores and 10–15 hero retailers",
-  "Pull size-wise sales and return reasons",
-  "Survey women",
-  "Add measurements and a size guide to the top women's product pages",
-];
-
-export const XS_SIGNALS = [
-  "S sells out fastest",
-  "S is returned as “too big”",
-  "Women say S is too big",
-  "Stores log XS requests",
-];
-
-export const P3 = [
-  "Sell online, in stores and at the hero retailers",
-  "Read the results weekly against the baseline",
-  "At least 4 weeks of data",
-];
-
-export const TESTS = [
-  { name: "Fit info", line: "Size returns fall (assumed baseline 20% → 16%)", src: "assumed baseline, " + PLAN_SRC },
-  { name: "XS", line: "XS sells and returns like S" },
-  { name: "New styles", line: "New styles sell at least as well as the range average" },
-  { name: "Store fit checks", line: "Store fit checks turn more try-ons into sales" },
-  { name: "Hero retailers", line: "Hero retailers reorder more women's than similar shops" },
-  { name: "Exchanges", line: "Exchanges raise earnings per order" },
-];
-
-type P2Item = { key: string; label: string; note?: string };
-
-export function phase2Items(xsGo: boolean, styles: YesNo): P2Item[] {
-  const items: P2Item[] = [];
-  if (xsGo) items.push({ key: "xs", label: "Make the XS batch", note: "about 350 pieces" });
-  if (styles === "yes") items.push({ key: "styles", label: "Make the new-style batch", note: "about 350 pieces" });
-  items.push(
-    { key: "racks", label: "Set up women's racks and size guides at the hero retailers" },
-    { key: "train", label: "Train fit-check staff in the pilot stores" },
-    { key: "exchange", label: "Start free size exchange on pieces above ₹999" }
-  );
-  return items;
-}
 
 function Timeline({ stages, fraction }: { stages: { label: string; done: boolean }[]; fraction: number }) {
   return (
@@ -83,7 +31,7 @@ function Timeline({ stages, fraction }: { stages: { label: string; done: boolean
           </div>
         ))}
       </div>
-      <div className="mt-5 grid grid-cols-4 text-center text-xs">
+      <div className="mt-5 grid text-center text-xs" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
         {stages.map((s, i) => (
           <div
             key={s.label}
@@ -97,240 +45,226 @@ function Timeline({ stages, fraction }: { stages: { label: string; done: boolean
   );
 }
 
+function Objective({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mb-3 text-sm">
+      <span className="font-semibold">Objective: </span>
+      {children}
+    </p>
+  );
+}
+
+function Outcome({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mt-4 rounded-2xl bg-panel p-4 text-sm">
+      <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">Phase outcome</div>
+      <div className="mt-1 font-semibold">{children}</div>
+    </div>
+  );
+}
+
 export default function StrategyTab() {
   const { state, update } = useStore();
   const st = state.strategy;
   const set = (fn: (s: typeof st) => void) => update((a) => fn(a.strategy));
-
-  const xsCount = st.xs.filter(Boolean).length;
-  const xsGo = xsCount >= 2;
-  const gate30Answered = st.stylesMissing !== "";
-  const p2 = phase2Items(xsGo, st.stylesMissing);
-  const p2Done = p2.filter((i) => st.p2[i.key]).length;
-
-  const passes = st.tests.filter((t) => t.result === "pass");
-  const fails = st.tests.filter((t) => t.result === "fail");
-  const notYet = st.tests.filter((t) => t.result === "").length;
-  const names = (r: TestResult) => TESTS.filter((_, i) => st.tests[i].result === r).map((t) => t.name);
-
-  // Progress across the 90 days
   const c = (a: boolean[]) => a.filter(Boolean).length;
+
+  const decided = st.skus.filter((k) => k.decision !== "").length;
+  const scale = st.skus.filter((k) => k.decision === "scale");
+  const stop = st.skus.filter((k) => k.decision === "stop");
+  const notYet = st.skus.length - decided;
+  const skuName = (i: number) => st.skus[i].name.trim() || `SKU ${i + 1}`;
+
+  // Progress across the 180 days
   const items = [
-    [c(st.day0), DAY0.length],
-    [c(st.p1) + (gate30Answered ? 1 : 0), P1.length + 1],
-    [(gate30Answered ? p2Done : 0) + (st.gate60 === "yes" ? 1 : 0), p2.length + 1],
-    [c(st.p3) + (6 - notYet), P3.length + 6],
+    [c(st.p1), st.p1.length],
+    [c(st.p2), st.p2.length],
+    [c(st.p3), st.p3.length],
+    [c(st.p4) + decided, st.p4.length + st.skus.length],
   ];
   const fraction = items.reduce((s, [d]) => s + d, 0) / items.reduce((s, [, t]) => s + t, 0);
+  const full = (i: number) => items[i][0] === items[i][1];
   const stages = [
-    { label: "Day 0", done: items[0][0] === items[0][1] },
-    { label: "Day 30", done: items[1][0] === items[1][1] },
-    { label: "Day 60", done: items[2][0] === items[2][1] },
-    { label: "Day 90", done: items[3][0] === items[3][1] },
+    { label: "Day 0", done: st.p1[0] },
+    { label: "Day 30", done: full(0) },
+    { label: "Day 90", done: full(1) },
+    { label: "Day 120", done: full(2) },
+    { label: "Day 180", done: full(3) },
   ];
 
-  const result =
-    passes.length >= 5
-      ? { tone: "bg-mint", head: "SCALE", text: "All own stores, marketplaces, more retailers" }
-      : passes.length >= 3
-      ? { tone: "bg-peach", head: "FIX", text: "Fix what failed, run 60 more days" }
-      : { tone: "bg-coral", head: "STOP", text: "At most about ₹2.7 lakh was at risk" };
+  // Phase 2 and 3 store their ticks as one flat list, shown in groups.
+  const groups = (gs: Group[], key: "p2" | "p3", extra?: (idx: number) => React.ReactNode) => {
+    let idx = 0;
+    return gs.map((g) => (
+      <div key={g.title} className="mt-3">
+        <p className="mb-1 text-sm font-semibold">{g.title}</p>
+        {g.items.map((t) => {
+          const i = idx++;
+          return (
+            <div key={t}>
+              <Check checked={st[key][i]} onChange={(v) => set((s) => void (s[key][i] = v))}>
+                {t}
+              </Check>
+              {extra?.(i)}
+            </div>
+          );
+        })}
+      </div>
+    ));
+  };
+  const ebosIdx = P2.groups[0].items.length + P2.groups[1].items.length; // "Select five best-performing EBOs"
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader kicker="The 90-day plan" title="Test first, then bet on stock" />
+      <PageHeader kicker="The solution roadmap" title="A 180-day plan to grow women's wear" hand="Four phases, one pilot, one scale-or-stop decision." />
       <Timeline stages={stages} fraction={fraction} />
       <NextStepCard />
 
-      {/* Day 0 */}
-      <Card kicker="Day 0" title="What we need to start" icon={ClipboardList} accent="lavender">
-        <MiniProgress done={c(st.day0)} total={DAY0.length} />
-        {DAY0.map((t, i) => (
-          <Check key={t} checked={st.day0[i]} onChange={(v) => set((s) => void (s.day0[i] = v))}>
+      {/* Phase 1 */}
+      <Card kicker={P1.kicker} title={P1.title} icon={Search} accent="lavender">
+        <Objective>{P1.objective}</Objective>
+        <MiniProgress done={c(st.p1)} total={st.p1.length} />
+        {P1.items.map((t, i) => (
+          <Check key={t} checked={st.p1[i]} onChange={(v) => set((s) => void (s.p1[i] = v))}>
             {t}
           </Check>
         ))}
         <Source>{PLAN_SRC}</Source>
-      </Card>
-
-      {/* Phase 1 */}
-      <Card kicker="Phase 1 · Days 1–30" title="Find out" icon={Search} accent="lavender">
-        <MiniProgress done={c(st.p1)} total={P1.length} />
-        {P1.map((t, i) => (
-          <div key={t}>
-            <Check checked={st.p1[i]} onChange={(v) => set((s) => void (s.p1[i] = v))}>
-              {t}
-            </Check>
-            {i === 0 && (
-              <label className="mb-2 ml-9 block text-xs text-muted">
-                Pilot own stores (separate with commas)
-                <input
-                  className={`${inputClass} mt-1`}
-                  value={st.pilotStores}
-                  placeholder="HSR Layout, …"
-                  onChange={(e) => set((s) => void (s.pilotStores = e.target.value))}
-                />
-              </label>
-            )}
-          </div>
-        ))}
-        <Source>{PLAN_SRC}</Source>
-      </Card>
-
-      {/* Day-30 gate */}
-      <Card kicker="Day-30 gate" title="Go / no-go on XS and new styles" icon={DoorOpen} accent="peach">
-        <p className="mb-1 text-sm font-medium">Which XS signals do you see?</p>
-        {XS_SIGNALS.map((t, i) => (
-          <Check key={t} checked={st.xs[i]} onChange={(v) => set((s) => void (s.xs[i] = v))}>
-            ({i + 1}) {t}
-          </Check>
-        ))}
-        <div className={`mt-3 rounded-2xl p-4 text-sm ${xsGo ? "bg-mint" : "bg-panel"}`} aria-live="polite">
-          <div className="text-xs text-muted">{xsCount} of 4 signals ticked</div>
-          <div className="mt-1 font-semibold">
-            {xsGo
-              ? "Make XS: about 350 pieces on 2–3 bestselling leggings (about ₹0.9–1.3 lakh at cost)"
-              : "Skip XS for now: put the effort into fit info"}
-          </div>
-          {xsGo && <Source>{PLAN_SRC} (team estimate)</Source>}
-        </div>
-
-        <div className="mt-5">
-          <p className="mb-2 text-sm font-medium">Did the survey and sales show missing styles?</p>
-          <Segmented<YesNo>
-            label="Missing styles"
-            value={st.stylesMissing}
-            onChange={(v) => set((s) => void (s.stylesMissing = v))}
-            options={[
-              { value: "yes", label: "Yes", tone: "mint" },
-              { value: "no", label: "No", tone: "lavender" },
-            ]}
-          />
-          {st.stylesMissing === "yes" && (
-            <label className="mt-3 block text-xs text-muted">
-              Which styles
-              <input
-                className={`${inputClass} mt-1`}
-                value={st.stylesText}
-                placeholder="Type the styles women asked for"
-                onChange={(e) => set((s) => void (s.stylesText = e.target.value))}
-              />
-            </label>
-          )}
-          {st.stylesMissing !== "" && (
-            <p className="mt-3 text-sm text-muted">
-              {st.stylesMissing === "yes"
-                ? "Added to Phase 2: make about 350 new-style pieces."
-                : "No new-style batch in Phase 2."}
-            </p>
-          )}
-        </div>
       </Card>
 
       {/* Phase 2 */}
-      <Card
-        kicker="Phase 2 · Days 31–60"
-        title="Make and place"
-        icon={Package}
-        accent="lavender"
-        locked={!gate30Answered}
-        lockedText="Answer the Day-30 gate above (missing styles: Yes or No) to unlock Phase 2."
-      >
-        <MiniProgress done={p2Done} total={p2.length} />
-        {p2.map((it) => (
-          <Check key={it.key} checked={Boolean(st.p2[it.key])} onChange={(v) => set((s) => void (s.p2[it.key] = v))}>
-            {it.label}
-            {it.note && <span className="text-muted"> ({it.note})</span>}
-            {it.key === "styles" && st.stylesText.trim() && <span className="text-muted">: {st.stylesText.trim()}</span>}
-          </Check>
-        ))}
-        <Source>{PLAN_SRC}</Source>
-
-        <div className="mt-5 rounded-2xl bg-panel p-4">
-          <p className="mb-2 text-sm font-medium">Day-60 gate: Is everything live by day 60?</p>
-          <Segmented<YesNo>
-            label="Everything live by day 60"
-            value={st.gate60}
-            onChange={(v) => set((s) => void (s.gate60 = v))}
-            options={[
-              { value: "yes", label: "Yes", tone: "mint" },
-              { value: "no", label: "No", tone: "coral" },
-            ]}
-          />
-          {st.gate60 === "no" && (
-            <p className="mt-3 flex items-center gap-2 rounded-xl bg-coral/60 px-3 py-2 text-sm">
-              <CircleAlert className="h-4 w-4 shrink-0" /> A late batch moves Phase 3 back.
-            </p>
-          )}
+      <Card kicker={P2.kicker} title={P2.title} icon={Package} accent="peach">
+        <Objective>{P2.objective}</Objective>
+        <MiniProgress done={c(st.p2)} total={st.p2.length} />
+        {groups(P2.groups, "p2", (i) =>
+          i === ebosIdx ? (
+            <label className="mb-2 ml-9 block text-xs text-muted">
+              Pilot EBOs (separate with commas)
+              <input
+                className={`${inputClass} mt-1`}
+                value={st.pilotStores}
+                placeholder="Type the five EBO names"
+                onChange={(e) => set((s) => void (s.pilotStores = e.target.value))}
+              />
+            </label>
+          ) : null
+        )}
+        <div className="mt-4 rounded-2xl bg-panel p-4">
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">
+            <Boxes className="h-4 w-4" aria-hidden /> Pilot inventory
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+            <span><b className="text-2xl font-black">3</b> improved SKUs</span>
+            <span className="text-muted">×</span>
+            <span><b className="text-2xl font-black">5</b> selected EBOs</span>
+            <span className="text-muted">×</span>
+            <span><b className="text-2xl font-black">500</b> units per SKU per EBO</span>
+            <span className="text-muted">=</span>
+            <span><b className="text-2xl font-black text-orange-ink">7,500</b> units</span>
+          </div>
         </div>
+        <Outcome>{P2.outcome}</Outcome>
+        <Source>{PLAN_SRC}</Source>
       </Card>
 
       {/* Phase 3 */}
-      <Card kicker="Phase 3 · Days 61–90" title="Sell and read" icon={TrendingUp} accent="lavender">
-        <MiniProgress done={c(st.p3)} total={P3.length} />
-        {P3.map((t, i) => (
-          <Check key={t} checked={st.p3[i]} onChange={(v) => set((s) => void (s.p3[i] = v))}>
-            {t}
-          </Check>
-        ))}
+      <Card kicker={P3.kicker} title={P3.title} icon={Megaphone} accent="lavender">
+        <Objective>{P3.objective}</Objective>
+        <MiniProgress done={c(st.p3)} total={st.p3.length} />
+        {groups(P3.groups, "p3")}
+        <div className="mt-4 rounded-2xl bg-panel p-4 text-sm">
+          <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">Pilot success metrics</div>
+          <ul className="mt-2 space-y-1">
+            {P3.metrics.map((m) => (
+              <li key={m}>• {m}</li>
+            ))}
+          </ul>
+        </div>
+        <Outcome>{P3.outcome}</Outcome>
         <Source>{PLAN_SRC}</Source>
       </Card>
 
-      {/* Day-90 decision */}
-      <Card kicker="Day 90" title="Decision: six tests" icon={Flag} accent="mint">
-        <ol className="space-y-3">
-          {TESTS.map((t, i) => {
-            const r = st.tests[i];
-            return (
-              <li key={t.name} className="rounded-2xl bg-panel p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold">
-                      {i + 1}. {t.name}
-                    </div>
-                    <div className="text-sm text-muted">Pass line: {t.line}</div>
-                    {t.src && <Source>{t.src}</Source>}
-                  </div>
-                  <Segmented<TestResult>
-                    label={`Test ${i + 1} result`}
-                    value={r.result}
-                    onChange={(v) => set((s) => void (s.tests[i].result = v))}
-                    options={[
-                      { value: "pass", label: "Pass", tone: "mint" },
-                      { value: "fail", label: "Fail", tone: "coral" },
-                      { value: "", label: "Not yet", tone: "lavender" },
-                    ]}
-                  />
-                </div>
+      {/* Phase 4 */}
+      <Card kicker={P4.kicker} title={P4.title} icon={Flag} accent="mint">
+        <Objective>{P4.objective}</Objective>
+        <MiniProgress done={c(st.p4)} total={st.p4.length} />
+        {P4.items.map((t, i) => (
+          <Check key={t} checked={st.p4[i]} onChange={(v) => set((s) => void (s.p4[i] = v))}>
+            {t}
+          </Check>
+        ))}
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-mint/60 p-4 text-sm">
+            <div className="font-bold">Path 01 · Scale. Products that:</div>
+            <ul className="mt-1 space-y-0.5">
+              {P4.scale.map((x) => (
+                <li key={x}>• {x}</li>
+              ))}
+            </ul>
+            <div className="mt-2 font-semibold">Decision: expand winning products across more outlets and channels.</div>
+          </div>
+          <div className="rounded-2xl bg-coral/60 p-4 text-sm">
+            <div className="font-bold">Path 02 · Discontinue. Products that:</div>
+            <ul className="mt-1 space-y-0.5">
+              {P4.stop.map((x) => (
+                <li key={x}>• {x}</li>
+              ))}
+            </ul>
+            <div className="mt-2 font-semibold">Decision: stop further investment and redirect resources.</div>
+          </div>
+        </div>
+        <p className="mt-3 text-sm text-muted">{P4.rule}</p>
+
+        <ol className="mt-4 space-y-3">
+          {st.skus.map((k, i) => (
+            <li key={i} className="rounded-2xl bg-panel p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <input
-                  className={`${inputClass} mt-3`}
-                  value={r.notes}
-                  placeholder="Notes (optional)"
-                  aria-label={`Test ${i + 1} notes`}
-                  onChange={(e) => set((s) => void (s.tests[i].notes = e.target.value))}
+                  className={`${inputClass} sm:max-w-[16rem]`}
+                  value={k.name}
+                  placeholder={`SKU ${i + 1} name`}
+                  aria-label={`SKU ${i + 1} name`}
+                  onChange={(e) => set((s) => void (s.skus[i].name = e.target.value))}
                 />
-              </li>
-            );
-          })}
+                <Segmented<Decision>
+                  label={`SKU ${i + 1} decision`}
+                  value={k.decision}
+                  onChange={(v) => set((s) => void (s.skus[i].decision = v))}
+                  options={[
+                    { value: "scale", label: "Scale", tone: "mint" },
+                    { value: "stop", label: "Discontinue", tone: "coral" },
+                    { value: "", label: "Not yet", tone: "lavender" },
+                  ]}
+                />
+              </div>
+              <input
+                className={`${inputClass} mt-3`}
+                value={k.notes}
+                placeholder="Notes (optional)"
+                aria-label={`SKU ${i + 1} notes`}
+                onChange={(e) => set((s) => void (s.skus[i].notes = e.target.value))}
+              />
+            </li>
+          ))}
         </ol>
 
-        <div className={`mt-5 rounded-3xl ${result.tone} p-6`} aria-live="polite">
+        <div className={`mt-5 rounded-3xl p-6 ${scale.length ? "bg-mint" : stop.length === st.skus.length ? "bg-coral" : "bg-peach"}`} aria-live="polite">
           <div className="flex items-center gap-2 text-sm">
             <Sparkles className="h-4 w-4" aria-hidden />
-            {passes.length} of 6 tests pass
-            {notYet > 0 && <span className="text-ink/70">· provisional, {notYet} not read yet</span>}
+            {decided} of {st.skus.length} SKUs decided
+            {notYet > 0 && <span className="text-ink/70">· {notYet} not decided yet</span>}
           </div>
-          <div className="mt-1 text-3xl font-black tracking-tight">{result.head}</div>
-          <div className="text-base">{result.text}</div>
+          <div className="mt-1 text-3xl font-black tracking-tight">
+            {scale.length} to scale · {stop.length} to discontinue
+          </div>
           <div className="mt-3 border-t border-ink/10 pt-3 text-sm">
-            <span className="font-medium">Why: </span>
-            {passes.length > 0 ? `Passed: ${names("pass").join(", ")}. ` : "No test has passed yet. "}
-            {fails.length > 0 && `Failed: ${names("fail").join(", ")}. `}
-            {notYet > 0 && `Not yet: ${names("").join(", ")}. `}
-            Rule: 5–6 pass = scale, 3–4 = fix, 0–2 = stop.
+            {scale.length > 0 && `Scale: ${st.skus.map((k, i) => (k.decision === "scale" ? skuName(i) : "")).filter(Boolean).join(", ")}. `}
+            {stop.length > 0 && `Discontinue: ${st.skus.map((k, i) => (k.decision === "stop" ? skuName(i) : "")).filter(Boolean).join(", ")}. `}
+            Build a women&apos;s wear portfolio around products women want to buy, and invest behind the ones that prove they can grow.
           </div>
-          {result.head === "STOP" && <Source>{PLAN_SRC} (worst case)</Source>}
         </div>
+        <Source>{PLAN_SRC}</Source>
       </Card>
     </div>
   );

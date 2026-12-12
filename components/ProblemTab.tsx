@@ -1,68 +1,78 @@
 "use client";
 
-import { Store, Shirt } from "lucide-react";
+import { Building2, MessagesSquare, TrendingUp, Quote } from "lucide-react";
 import { Card, FixPill, PageHeader, Source } from "./ui";
-import { AUDIT, AUDIT_SOURCE } from "@/lib/rangeData";
-import { STORE_SOURCE } from "@/lib/storeData";
 
-const PLAN = "our pilot plan, MESA project, Dec 2026";
+// Everything on this tab is worded and numbered as in our Demo Day deck. Nothing new is invented here.
+const DECK = "our Demo Day deck, 14 Dec 2026";
+const SURVEY = "Early signal: small survey";
 
-type Lever = { lever: string; fix: string; when: string; test?: string };
+type Gap = { n: string; tag: string; gap: string; tone: "blue" | "peach"; evidence: React.ReactNode };
 
-// Sorted from the steps already in the 90-Day Strategy tab. Nothing new is invented here.
-const AWARENESS: Lever[] = [
-  { lever: "Be seen where women already shop", fix: "Set up women's racks and size guides at the hero retailers", when: "Phase 2 · Days 31–60", test: "Hero retailers" },
-  { lever: "Pick where the test runs", fix: "Pick 3–5 own stores and 10–15 hero retailers", when: "Phase 1 · Days 1–30" },
-  { lever: "Show up on every channel", fix: "Sell online, in stores and at the hero retailers", when: "Phase 3 · Days 61–90" },
+const GAPS: Gap[] = [
+  {
+    n: "01",
+    tag: "Findability",
+    gap: "Limited visibility of the women's range.",
+    tone: "blue",
+    evidence: (
+      <div>
+        <div className="text-3xl font-black text-ink">13–20%</div>
+        <div className="text-sm">Women&apos;s share of listings across key marketplaces.</div>
+      </div>
+    ),
+  },
+  {
+    n: "02",
+    tag: "Social proof",
+    gap: "A significant imbalance in customer reviews and social proof.",
+    tone: "peach",
+    evidence: (
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <div className="text-2xl font-black text-ink">1.3K+</div>
+          <div className="text-sm">reviews on the men&apos;s bestseller (Amazon)</div>
+        </div>
+        <div>
+          <div className="text-2xl font-black text-orange-ink">&lt;200</div>
+          <div className="text-sm">reviews on the most-reviewed women&apos;s SKU (Amazon)</div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    n: "03",
+    tag: "Product confidence",
+    gap: "Need stronger size guidance, fit information, imagery and customer feedback.",
+    tone: "blue",
+    evidence: <div className="text-sm">Women need confidence in how a product fits and performs before purchasing.</div>,
+  },
 ];
 
-const CONSIDERATION: Lever[] = [
-  { lever: "Fit confidence online", fix: "Add measurements and a size guide to the top women's product pages", when: "Phase 1 · Days 1–30", test: "Fit info" },
-  { lever: "A size that fits smaller women", fix: "Make the XS batch, only if the Day-30 XS signals pass", when: "Day-30 gate → Phase 2", test: "XS" },
-  { lever: "Styles women ask for", fix: "Make the new-style batch, only if the survey and sales show missing styles", when: "Day-30 gate → Phase 2", test: "New styles" },
-  { lever: "Fit help in store", fix: "Train fit-check staff in the pilot stores", when: "Phase 2 · Days 31–60", test: "Store fit checks" },
-  { lever: "Less risk if the size is wrong", fix: "Start free size exchange on pieces above ₹999", when: "Phase 2 · Days 31–60", test: "Exchanges" },
-];
-
-function LeverPanel({
-  n,
-  tag,
-  question,
-  items,
-  tone,
-}: {
-  n: number;
-  tag: string;
-  question: string;
-  items: Lever[];
-  tone: "blue" | "peach";
-}) {
-  const blue = tone === "blue";
+function Stat({ big, small, tone = "bg-panel" }: { big: string; small: string; tone?: string }) {
   return (
-    <section className={`rounded-[22px] p-5 sm:p-6 ${blue ? "bg-panel" : "bg-sand"}`}>
+    <div className={`rounded-2xl p-4 ${tone}`}>
+      <div className={`font-black text-ink ${big.length > 9 ? "text-lg sm:text-xl xl:text-2xl" : "whitespace-nowrap text-xl sm:text-3xl"}`}>{big}</div>
+      <div className="text-sm">{small}</div>
+    </div>
+  );
+}
+
+function GapPanel({ g }: { g: Gap }) {
+  const blue = g.tone === "blue";
+  return (
+    <section className={`flex flex-col rounded-[22px] p-5 sm:p-6 ${blue ? "bg-panel" : "bg-sand"}`}>
       <span
-        className={`inline-block rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white ${
+        className={`self-start rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white ${
           blue ? "bg-navy" : "bg-orange"
         }`}
       >
-        Lever {n} · {tag}
+        {g.n} · {g.tag}
       </span>
-      <h3 className="mt-3 text-xl font-extrabold leading-snug text-ink">{question}</h3>
-      <ol className="mt-4 space-y-4">
-        {items.map((l) => (
-          <li key={l.lever}>
-            <div className="font-bold text-ink">{l.lever}</div>
-            <div className="mt-1.5">
-              <FixPill>{l.fix}</FixPill>
-            </div>
-            <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              <span className="rounded-full bg-white/70 px-2 py-0.5 text-muted">{l.when}</span>
-              {l.test && <span className="rounded-full bg-white px-2 py-0.5 text-ink ring-1 ring-ink/10">Day-90 test: {l.test}</span>}
-            </div>
-          </li>
-        ))}
-      </ol>
-      <Source>{PLAN}</Source>
+      <div className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">The gap</div>
+      <h3 className="mt-1 text-lg font-extrabold leading-snug text-ink">{g.gap}</h3>
+      <div className="mt-4 rounded-2xl bg-white/70 p-4">{g.evidence}</div>
+      <Source>{DECK}</Source>
     </section>
   );
 }
@@ -71,67 +81,103 @@ export default function ProblemTab() {
   return (
     <div className="space-y-6">
       <PageHeader
-        kicker="The problem: two levers"
-        title="Low awareness, weak consideration: why women skip TechnoSport"
-        hand="spoiler: it's not the price"
+        kicker="The problem"
+        title="Where is TechnoSport lacking?"
+        hand="Women can't easily find the range, evaluate the products or feel confident buying them."
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="TechnoSport today" kicker="Where it sells" icon={Store} accent="lavender">
+        <Card title="TechnoSport today" kicker="The business" icon={Building2} accent="lavender">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-panel p-4">
-              <div className="text-3xl font-black text-ink">91</div>
-              <div className="text-sm">exclusive stores in 60 cities</div>
-            </div>
-            <div className="rounded-2xl bg-panel p-4">
-              <div className="text-3xl font-black text-ink">31</div>
-              <div className="text-sm">TechnoExpress stores in 28 cities</div>
-            </div>
+            <Stat big="₹600 Cr" small="FY26 revenue" />
+            <Stat big="₹1,000 Cr" small="FY27 revenue target" />
+            <Stat big="100" small="exclusive brand outlets" />
+            <Stat big="20,000+" small="general trade retailers" />
           </div>
-          <Source>{STORE_SOURCE}</Source>
-          <p className="mt-3 text-sm">Sells men&apos;s, women&apos;s and kids&apos; wear, online and in stores.</p>
-          <Source>technosport.in menu, read 11 Dec 2026</Source>
+          <ul className="mt-3 space-y-1 text-sm">
+            <li>• Established 2007, yarn to garment.</li>
+            <li>• General trade contributes ~70% of revenue. 100 EBOs and ~25 TechnoExpress stores.</li>
+            <li>• Established men&apos;s activewear business; expanding into women&apos;s, kids&apos; activewear and innerwear.</li>
+          </ul>
+          <Source>{DECK}</Source>
         </Card>
 
-        <Card title="The women's range" kicker="What it sells for women" icon={Shirt} accent="peach">
+        <Card title="Market opportunity" kicker="Today and growth ahead" icon={TrendingUp} accent="peach">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-sand p-4">
-              <div className="text-3xl font-black text-ink">{AUDIT.listings}</div>
-              <div className="text-sm">women&apos;s listings</div>
-            </div>
-            <div className="rounded-2xl bg-sand p-4">
-              <div className="whitespace-nowrap text-xl font-black text-ink sm:text-3xl">
-                ₹{AUDIT.priceMin}–{AUDIT.priceMax.toLocaleString("en-IN")}
-              </div>
-              <div className="text-sm">price range</div>
-            </div>
+            <Stat big="10–12%" small="women's share of TechnoSport sales (second-largest category last year)" tone="bg-sand" />
+            <Stat big="3 / 16" small="respondents aware of TechnoSport's women's wear" tone="bg-sand" />
           </div>
-          <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-semibold">
-            {AUDIT.byType.map((t) => (
-              <span key={t.type} className="rounded-full bg-panel px-2.5 py-1">
-                {t.type} {t.count}
-              </span>
-            ))}
-            <span className="rounded-full bg-orange px-2.5 py-1 text-white">Sizes {AUDIT.sizes}</span>
+          <p className="mt-1 text-[11px] text-muted">3 / 16: {SURVEY}</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <Stat big="₹8,500–12,000 Cr" small="women's activewear market, 2025" />
+            <Stat big="₹13,000–24,000 Cr" small="market by FY2030 (estimated range)" />
           </div>
-          <Source>{AUDIT_SOURCE}</Source>
+          <p className="mt-3 text-sm">
+            <b>~9–15%</b> implied market CAGR, 2025–FY2030. Women&apos;s wear already contributes to the business; a growing market and low
+            consumer awareness make it a stronger revenue driver to build.
+          </p>
+          <Source>{DECK}</Source>
         </Card>
       </div>
 
-      <div className="grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr]">
-        <LeverPanel n={1} tag="Awareness" question="Do women know TechnoSport sells women's activewear?" items={AWARENESS} tone="blue" />
-        <div className="flex items-center justify-center font-black text-orange" aria-hidden>
-          <span className="text-4xl">+</span>
+      <Card title="What our research found" kicker="76 surveys, 1 store visit, 10 shopper conversations, plus an audit" icon={MessagesSquare} accent="lavender">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="rounded-2xl bg-panel p-4">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">01 · Consumers</div>
+            <div className="mt-1 text-3xl font-black text-ink">12 of 16</div>
+            <div className="text-sm">people who know TechnoSport see it as a men&apos;s-only brand.</div>
+            <ul className="mt-2 space-y-0.5 text-xs text-muted">
+              <li>76 surveyed: 32 women, 44 men</li>
+              <li>16 know the brand: 3 women, 13 men</li>
+              <li>4 know it also sells women&apos;s, kids or innerwear (women&apos;s 3 · innerwear 1 · kids 0)</li>
+            </ul>
+            <p className="mt-2 text-[11px] text-muted">{SURVEY}</p>
+          </div>
+          <div className="rounded-2xl bg-panel p-4">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">02 · The store floor</div>
+            <div className="mt-1 text-3xl font-black text-ink">8 of 10</div>
+            <div className="text-sm">male shoppers said the women in their life don&apos;t choose TechnoSport for athleisure.</div>
+            <div className="mt-2 space-y-1.5 text-xs">
+              <p className="flex gap-1.5">
+                <Quote className="h-3.5 w-3.5 shrink-0 text-orange-ink" aria-hidden />
+                <span>XS isn&apos;t available for women, and many women who come in ask for it. (Salesperson)</span>
+              </p>
+              <p className="flex gap-1.5">
+                <Quote className="h-3.5 w-3.5 shrink-0 text-orange-ink" aria-hidden />
+                <span>Most of our footfall is men. (Store manager)</span>
+              </p>
+            </div>
+            <p className="mt-2 text-[11px] text-muted">{SURVEY}</p>
+          </div>
+          <div className="rounded-2xl bg-panel p-4">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">03 · Online presence</div>
+            <ul className="mt-1 space-y-2 text-sm">
+              <li>
+                <b className="text-lg font-black">10 of 74</b> live Meta ads are for women&apos;s wear (4 kids&apos;, none innerwear).
+              </li>
+              <li>
+                <b className="text-lg font-black">6 of 90</b> recent Instagram posts feature women&apos;s wear.
+              </li>
+              <li>
+                <b className="text-lg font-black">13–20%</b> women&apos;s wear listed across five marketplaces.
+              </li>
+              <li>
+                <b className="text-lg font-black">2 SKUs</b> found on quick commerce; one sold out.
+              </li>
+            </ul>
+          </div>
         </div>
-        <LeverPanel
-          n={2}
-          tag="Consideration"
-          question="When they shop, do they put TechnoSport on their shortlist?"
-          items={CONSIDERATION}
-          tone="peach"
-        />
+        <Source>{DECK}</Source>
+      </Card>
+
+      <div className="grid items-stretch gap-4 lg:grid-cols-3">
+        {GAPS.map((g) => (
+          <GapPanel key={g.n} g={g} />
+        ))}
       </div>
-      <p className="text-center font-hand text-xl text-orange-ink">Each fix is a step in the 90-day plan; the tag shows the test that measures it.</p>
+      <div className="text-center">
+        <FixPill>What needs to change: make the women&apos;s range easier to find, evaluate and trust before investing further.</FixPill>
+      </div>
     </div>
   );
 }

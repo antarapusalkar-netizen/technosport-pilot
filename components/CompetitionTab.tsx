@@ -1,89 +1,68 @@
 "use client";
 
-import { ThumbsUp, ThumbsDown, Swords } from "lucide-react";
+import { Compass, Ruler, IndianRupee, LayoutGrid, Eye } from "lucide-react";
 import { Card, Source, PageHeader } from "./ui";
-import PriceStrip from "./PriceStrip";
-import { RIVALS } from "@/lib/competitionData";
 
-const XS_TONE = { good: "bg-mint", mid: "bg-peach", bad: "bg-coral/60" };
+// Worded and numbered as in our Demo Day deck (14 Dec 2026).
+const DECK = "our Demo Day deck, 14 Dec 2026";
+const PRICE_NOTE =
+  "Indicative average prices based on sampled women's activewear listings across tops, tights/leggings and sports bras. Rounded selling price estimates.";
 
-function Row({ label, value, badge }: { label: string; value: string; badge?: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-      <span className="shrink-0 text-muted">{label}</span>
-      <span className={`text-right font-medium ${badge ? `rounded-full px-2 py-0.5 ${badge}` : ""}`}>{value}</span>
-    </div>
-  );
-}
+const RIVALS = [
+  { brand: "HRX", position: "Lifestyle + Performance", line: "Versatile activewear for workouts and everyday wear.", price: "~₹480" },
+  { brand: "Decathlon", position: "Function + Value", line: "Activity-specific products with functional options.", price: "₹900" },
+  { brand: "Cultsport", position: "Fitness + Contemporary style", line: "Fitness-led products with modern silhouettes.", price: "₹850" },
+];
+
+const WHITESPACE = [
+  { icon: Ruler, title: "Better women's fit", line: "Sizing, comfort and consistency." },
+  { icon: IndianRupee, title: "Performance at accessible prices", line: "Functionality without a premium price barrier." },
+  { icon: LayoutGrid, title: "Relevant product assortment", line: "For workouts and everyday movement." },
+  { icon: Eye, title: "Stronger women's visibility", line: "Across communication and retail." },
+];
 
 export default function CompetitionTab() {
   return (
     <div className="space-y-5">
-      <PageHeader kicker="How we compare" title="TechnoSport vs three rivals on women's leggings" hand="same item, every brand's own website" />
+      <PageHeader
+        kicker="Competitive landscape"
+        title="Three relevant competitors. Three distinct positions."
+        hand="Identifying where TechnoSport can win"
+      />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         {RIVALS.map((r) => (
-          <section
-            key={r.brand}
-            className={`rounded-3xl bg-white p-5 ring-1 ${r.us ? "ring-2 ring-[#E18D3D]" : "ring-ink/5"}`}
-          >
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-lg font-semibold">{r.brand}</h3>
-              {r.us && <span className="rounded-full bg-orange px-2 py-0.5 text-[11px] font-bold text-white">Us</span>}
-              {r.brand === "BlissClub" && (
-                <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">Indirect competitor</span>
-              )}
+          <section key={r.brand} className="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
+            <h3 className="text-lg font-semibold">{r.brand}</h3>
+            <div className="mt-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">{r.position}</div>
+            <p className="mt-2 text-sm">{r.line}</p>
+            <div className="mt-4 rounded-2xl bg-panel p-4">
+              <div className="text-3xl font-black text-ink">{r.price}</div>
+              <div className="text-sm">avg. price point</div>
             </div>
-            <div className="divide-y divide-ink/5">
-              <Row label="Leggings listed" value={r.leggings} />
-              <Row label="XS" value={r.xs} badge={XS_TONE[r.xsTone]} />
-              <Row label="Sizes" value={r.sizes} />
-            </div>
-            <Source>{r.leggingsSrc}</Source>
-            <div className="mt-2 divide-y divide-ink/5">
-              <Row label="Returns" value={r.returns} />
-              <Row label="Exchanges" value={r.exchange} />
-            </div>
-            <Source>{r.policySrc}</Source>
-            <div className="mt-2">
-              <Row label="Stores" value={r.stores} />
-            </div>
-            <Source>{r.storesSrc}</Source>
           </section>
         ))}
       </div>
+      <p className="text-xs text-muted">{PRICE_NOTE}</p>
+      <Source>{DECK}</Source>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <PriceStrip />
-
-        <Card title="What this shows" kicker="Read straight from the cards" icon={Swords} accent="mint">
-          <div className="space-y-4 text-sm">
-            <div>
-              <div className="mb-2 flex items-center gap-2 font-semibold">
-                <ThumbsUp className="h-4 w-4" aria-hidden /> Where TechnoSport wins
+      <Card title="The whitespace for TechnoSport" kicker="Where it can win" icon={Compass} accent="mint">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {WHITESPACE.map((w) => {
+            const Icon = w.icon;
+            return (
+              <div key={w.title} className="flex gap-3 rounded-2xl bg-mint/50 p-4 text-sm">
+                <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                <div>
+                  <div className="font-semibold">{w.title}</div>
+                  <div>{w.line}</div>
+                </div>
               </div>
-              <ul className="space-y-1.5 rounded-2xl bg-mint/50 p-3">
-                <li>Lowest legging prices of the four.</li>
-                <li>A big store network: 91 exclusive + 31 TechnoExpress stores.</li>
-              </ul>
-            </div>
-            <div>
-              <div className="mb-2 flex items-center gap-2 font-semibold">
-                <ThumbsDown className="h-4 w-4" aria-hidden /> Where it loses
-              </div>
-              <ul className="space-y-1.5 rounded-2xl bg-coral/40 p-3">
-                <li>No XS, while Decathlon and BlissClub offer it.</li>
-                <li>Shortest return window: 7 days, against 14 to 30.</li>
-                <li>The only one of the four with no exchanges.</li>
-              </ul>
-            </div>
-            <p className="text-xs text-muted">
-              The losses are consideration problems; the XS batch and free size exchange levers in The Problem tab target them.
-            </p>
-            <Source>the brand cards and price strip above</Source>
-          </div>
-        </Card>
-      </div>
+            );
+          })}
+        </div>
+        <Source>{DECK}</Source>
+      </Card>
     </div>
   );
 }

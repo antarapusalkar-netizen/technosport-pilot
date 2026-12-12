@@ -32,7 +32,9 @@ function matchPilots(entries: string[]) {
   return { matched, unmatched };
 }
 
-function Stat({ icon: Icon, tone, label, value, sub }: { icon: typeof Store; tone: string; label: string; value: string; sub: string }) {
+const DECK = "our Demo Day deck, 14 Dec 2026";
+
+function Stat({ icon: Icon, tone, label, value, sub, source = STORE_SOURCE }: { icon: typeof Store; tone: string; label: string; value: string; sub: string; source?: string }) {
   return (
     <div className="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
       <div className="flex items-center gap-3">
@@ -43,7 +45,7 @@ function Stat({ icon: Icon, tone, label, value, sub }: { icon: typeof Store; ton
       </div>
       <div className="mt-3 text-2xl font-black tracking-tight">{value}</div>
       <div className="text-sm text-muted">{sub}</div>
-      <Source>{STORE_SOURCE}</Source>
+      <Source>{source}</Source>
     </div>
   );
 }
@@ -76,19 +78,9 @@ export default function StoreMapTab() {
     <div className="space-y-5">
       <PageHeader kicker="Where TechnoSport sells" title="Its stores, city by city" />
       <div className="grid gap-4 md:grid-cols-3">
-        <Stat icon={Store} tone="bg-lavender" label="Exclusive Brand Stores" value={`${totals.ebo} stores`} sub={`in ${totals.eboCities} cities`} />
-        <Stat icon={Zap} tone="bg-peach" label="TechnoExpress stores" value={`${totals.tx} stores`} sub={`in ${totals.txCities} cities`} />
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-mint">
-              <Building2 className="h-5 w-5" aria-hidden />
-            </span>
-            <span className="text-sm text-muted">Multi-brand outlets</span>
-          </div>
-          <div className="mt-3 text-lg font-semibold leading-snug">200+ in 100+ cities (list incomplete)</div>
-          <div className="text-sm text-muted">Not shown on the map</div>
-          <Source>{STORE_SOURCE}</Source>
-        </div>
+        <Stat icon={Store} tone="bg-lavender" label="Exclusive brand outlets" value="100 EBOs" sub="exclusive brand outlets" source={DECK} />
+        <Stat icon={Zap} tone="bg-peach" label="TechnoExpress stores" value="~25 stores" sub="TechnoExpress" source={DECK} />
+        <Stat icon={Building2} tone="bg-mint" label="General trade" value="20,000+" sub="general trade retailers (not shown on the map)" source={DECK} />
       </div>
 
       <div className="flex flex-col gap-3 rounded-3xl bg-white p-4 ring-1 ring-ink/5 sm:flex-row sm:items-center sm:justify-between">
@@ -120,7 +112,8 @@ export default function StoreMapTab() {
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5">
           <div className="border-b border-coral/60 bg-coral/30 px-4 py-2.5 text-center text-xs">
-            <b>Store density, NOT sales.</b> Bigger circle = more stores in that city.
+            <b>Store density, NOT sales.</b> Bigger circle = more stores in that city. The map shows the {totals.ebo} exclusive and {totals.tx}{" "}
+            TechnoExpress stores listed on technosport.in (read 11 Dec 2026).
           </div>
           <div className="h-[420px] sm:h-[540px]">
             <StoreMap cities={STORE_CITIES} mode={mode} pilotSlugs={pilotSlugs} showPilot={showPilot} onSelect={setSelected} />
@@ -160,10 +153,10 @@ export default function StoreMapTab() {
           {showPilot && (
             <div className="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
               <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                <Star className="h-4 w-4" /> Pilot stores (from Tab 1)
+                <Star className="h-4 w-4" /> Pilot EBOs (from the 180-Day Plan)
               </div>
               {pilots.matched.length === 0 && pilots.unmatched.length === 0 && (
-                <p className="text-sm text-muted">No pilot stores typed yet. Add them in 90-Day Strategy, Phase 1.</p>
+                <p className="text-sm text-muted">No pilot EBOs typed yet. Add them in the 180-Day Plan, Phase 2.</p>
               )}
               <ul className="space-y-1 text-sm">
                 {pilots.matched.map((m) => (

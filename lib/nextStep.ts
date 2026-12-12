@@ -1,73 +1,61 @@
 import type { AppState } from "./store";
-import { DAY0, P1, P3, TESTS, XS_SIGNALS, phase2Items } from "@/components/StrategyTab";
+import { P1, P2, P2_ITEMS, P3, P3_ITEMS, P4 } from "./plan";
 
 export type Next = { where: string; step: string; note?: string };
 
-/** The next step, straight from the plan's own order and gates (no AI). */
+/** The next step, straight from the plan's own order (no AI). */
 export function computeNext(s: AppState): Next {
   const st = s.strategy;
-  const xsCount = st.xs.filter(Boolean).length;
-  const xsGo = xsCount >= 2;
 
-  const d0 = DAY0.findIndex((_, i) => !st.day0[i]);
-  if (d0 >= 0) return { where: "Day 0 · What we need to start", step: DAY0[d0] };
+  const p1 = P1.items.findIndex((_, i) => !st.p1[i]);
+  if (p1 >= 0) return { where: `${P1.kicker} · ${P1.title}`, step: P1.items[p1] };
 
-  const p1 = P1.findIndex((_, i) => !st.p1[i]);
-  if (p1 >= 0) return { where: "Phase 1 · Days 1–30", step: P1[p1] };
+  const p2 = P2_ITEMS.findIndex((_, i) => !st.p2[i]);
+  if (p2 >= 0) return { where: `${P2.kicker} · ${P2.title}`, step: P2_ITEMS[p2] };
 
-  if (st.stylesMissing === "")
+  const p3 = P3_ITEMS.findIndex((_, i) => !st.p3[i]);
+  if (p3 >= 0) return { where: `${P3.kicker} · ${P3.title}`, step: P3_ITEMS[p3] };
+
+  const p4 = P4.items.findIndex((_, i) => !st.p4[i]);
+  if (p4 >= 0) return { where: `${P4.kicker} · ${P4.title}`, step: P4.items[p4] };
+
+  const open = st.skus.findIndex((k) => k.decision === "");
+  if (open >= 0)
     return {
-      where: "Day-30 gate",
-      step: "Tick the XS signals you saw and answer whether styles are missing",
-      note: `XS signals so far: ${xsCount} of 4 (${xsGo ? "XS goes ahead" : "XS does not pass yet"}).`,
+      where: `${P4.kicker} · Decide`,
+      step: `Decide: scale or discontinue ${st.skus[open].name.trim() || `SKU ${open + 1}`}`,
+      note: `${st.skus.filter((k) => k.decision === "").length} of ${st.skus.length} SKUs not decided yet.`,
     };
 
-  const p2 = phase2Items(xsGo, st.stylesMissing).find((i) => !st.p2[i.key]);
-  if (p2) return { where: "Phase 2 · Days 31–60", step: p2.label, note: p2.note };
-
-  if (st.gate60 === "") return { where: "Day-60 gate", step: "Check that everything is live by day 60" };
-
-  const p3 = P3.findIndex((_, i) => !st.p3[i]);
-  if (p3 >= 0)
-    return {
-      where: "Phase 3 · Days 61–90",
-      step: P3[p3],
-      note: st.gate60 === "no" ? "A late batch moves Phase 3 back." : undefined,
-    };
-
-  const unread = TESTS.filter((_, i) => st.tests[i].result === "");
-  if (unread.length) return { where: "Day 90 · Six tests", step: `Read the "${unread[0].name}" test`, note: `${unread.length} of 6 not read yet.` };
-
-  const passes = st.tests.filter((t) => t.result === "pass").length;
-  const decision = passes >= 5 ? "SCALE" : passes >= 3 ? "FIX" : "STOP";
-  return { where: "Day 90 · Decision", step: `All tests read: the decision is ${decision}`, note: `${passes} of 6 tests passed.` };
+  const scale = st.skus.filter((k) => k.decision === "scale").length;
+  return {
+    where: "Day 180 · Decision",
+    step: scale ? "Expand the winning products across more outlets and channels" : "Stop further investment and redirect resources",
+    note: `${scale} of ${st.skus.length} SKUs to scale.`,
+  };
 }
 
 /** Plain-text status of the whole plan, sent to the AI. Contains only plan text and what the user ticked or typed. */
 export function planStatus(s: AppState): string {
   const st = s.strategy;
   const tick = (b: boolean) => (b ? "[done]" : "[not done]");
-  const xsGo = st.xs.filter(Boolean).length >= 2;
   const lines: string[] = [];
-  lines.push("DAY 0 - What we need to start:");
-  DAY0.forEach((t, i) => lines.push(`  ${tick(st.day0[i])} ${t}`));
-  lines.push("PHASE 1 (days 1-30) - Find out:");
-  P1.forEach((t, i) => lines.push(`  ${tick(st.p1[i])} ${t}`));
-  lines.push(`  Pilot stores typed: ${st.pilotStores.trim() || "(none)"}`);
-  lines.push("DAY-30 GATE - XS signals seen (XS batch of about 350 pieces goes ahead if 2 or more):");
-  XS_SIGNALS.forEach((t, i) => lines.push(`  ${st.xs[i] ? "[seen]" : "[not seen]"} ${t}`));
-  lines.push(`  Missing styles shown by survey and sales: ${st.stylesMissing || "not answered yet"}${st.stylesText.trim() ? ` (styles: ${st.stylesText.trim()})` : ""}`);
-  lines.push("PHASE 2 (days 31-60) - Make and set up:");
-  if (st.stylesMissing === "") lines.push("  (locked until the Day-30 gate is answered)");
-  else phase2Items(xsGo, st.stylesMissing).forEach((i) => lines.push(`  ${tick(!!st.p2[i.key])} ${i.label}${i.note ? ` (${i.note})` : ""}`));
-  lines.push(`DAY-60 GATE - Everything live by day 60: ${st.gate60 || "not answered yet"}${st.gate60 === "no" ? " (a late batch moves Phase 3 back)" : ""}`);
-  lines.push("PHASE 3 (days 61-90) - Sell and read:");
-  P3.forEach((t, i) => lines.push(`  ${tick(st.p3[i])} ${t}`));
-  lines.push("DAY 90 - Six tests (5-6 pass = SCALE, 3-4 = FIX, 0-2 = STOP):");
-  TESTS.forEach((t, i) => {
-    const r = st.tests[i];
-    lines.push(`  ${t.name}: ${t.line} -> ${r.result || "not read yet"}${r.notes.trim() ? ` (notes: ${r.notes.trim()})` : ""}`);
-  });
+  const phase = (p: { kicker: string; title: string; objective: string }, items: string[], done: boolean[]) => {
+    lines.push(`${p.kicker.toUpperCase()} - ${p.title}. Objective: ${p.objective}`);
+    items.forEach((t, i) => lines.push(`  ${tick(done[i])} ${t}`));
+  };
+  phase(P1, P1.items, st.p1);
+  phase(P2, P2_ITEMS, st.p2);
+  lines.push(`  Pilot EBOs typed: ${st.pilotStores.trim() || "(none)"}`);
+  lines.push(`  Pilot inventory: 3 SKUs x 5 EBOs x 500 units = 7,500 units. Outcome: ${P2.outcome}`);
+  phase(P3, P3_ITEMS, st.p3);
+  lines.push(`  Success metrics: ${P3.metrics.join("; ")}`);
+  phase(P4, P4.items, st.p4);
+  lines.push(`  Rule: ${P4.rule}`);
+  lines.push("  Per-SKU decision (scale or discontinue):");
+  st.skus.forEach((k, i) =>
+    lines.push(`  ${k.name.trim() || `SKU ${i + 1}`}: ${k.decision === "scale" ? "scale" : k.decision === "stop" ? "discontinue" : "not decided yet"}${k.notes.trim() ? ` (notes: ${k.notes.trim()})` : ""}`)
+  );
   const n = computeNext(s);
   lines.push(`RULE-BASED NEXT STEP: ${n.where}: ${n.step}${n.note ? ` (${n.note})` : ""}`);
   return lines.join("\n").slice(0, 6000);

@@ -14,7 +14,7 @@ import ScorerTab from "@/components/ScorerTab";
 const TABS = [
   { id: "problem", label: "The Problem", short: "Problem", icon: Target },
   { id: "competition", label: "Competition", short: "Rivals", icon: Swords },
-  { id: "strategy", label: "90-Day Strategy", short: "Strategy", icon: Route },
+  { id: "strategy", label: "180-Day Plan", short: "Plan", icon: Route },
   { id: "stores", label: "Store Map", short: "Stores", icon: MapPin },
   { id: "size", label: "Size Card", short: "Size", icon: Ruler },
   { id: "range", label: "Women's Range", short: "Range", icon: Shirt },
@@ -144,7 +144,7 @@ function App() {
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink sm:hidden">MESA Business Strategy Lab</div>
             <h1 className="mt-1 text-[2.1rem] font-black leading-[1.02] tracking-tight text-ink sm:text-5xl">Women&apos;s Pilot Tracker</h1>
-            <p className="mt-2 text-sm font-semibold text-ink/80 sm:text-base">Women&apos;s activewear first: a 90-day test before betting on stock</p>
+            <p className="mt-2 text-sm font-semibold text-ink/80 sm:text-base">Women&apos;s wear first: a 180-day plan, one pilot, one scale-or-stop decision</p>
           </div>
           <DataButtons />
         </div>
