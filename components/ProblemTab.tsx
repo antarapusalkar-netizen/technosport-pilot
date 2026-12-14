@@ -173,6 +173,8 @@ export default function ProblemTab() {
         <p className="mt-3 text-[11px] text-white/60">Source: {DECK}</p>
       </section>
 
+      <Funnel />
+
       <div className="grid items-stretch gap-4 lg:grid-cols-3">
         {GAPS.map((g) => (
           <GapPanel key={g.n} g={g} />
@@ -180,5 +182,75 @@ export default function ProblemTab() {
       </div>
       <Callout label="What needs to change">Make the women&apos;s range easier to find, evaluate and trust before investing further.</Callout>
     </div>
+  );
+}
+
+type FunnelRow = { big: string; text: string; survey?: boolean; note?: string; quote?: boolean };
+
+const FUNNEL: { step: string; q: string; emoji: string; width: string; rows: FunnelRow[] }[] = [
+  {
+    step: "Awareness",
+    q: "Do women know TechnoSport makes women's wear?",
+    emoji: "👀",
+    width: "100%",
+    rows: [
+      { big: "12 of 16", text: "people who know TechnoSport see it as a men's-only brand", survey: true },
+      { big: "3 of 16", text: "respondents aware of TechnoSport's women's wear", survey: true },
+      { big: "10 of 74", text: "live Meta ads are for women's wear" },
+      { big: "6 of 90", text: "recent Instagram posts feature women's wear" },
+      { big: "13–20%", text: "women's share of listings across five marketplaces" },
+    ],
+  },
+  {
+    step: "Consideration",
+    q: "When they look, do they feel confident choosing it?",
+    emoji: "🤔",
+    width: "86%",
+    rows: [
+      { big: "8 of 10", text: "male shoppers said the women in their life don't choose TechnoSport for athleisure", note: "Early signal: 10 shopper conversations, 1 store" },
+      { big: "1.3K+ vs <200", text: "reviews: men's bestseller vs most-reviewed women's SKU (Amazon)" },
+      { big: "XS", text: "“XS isn't available for women, and many women who come in ask for it.” (Salesperson)", quote: true },
+      { big: "Fit", text: "Women need size guidance, fit information, imagery and customer feedback before buying" },
+    ],
+  },
+];
+
+function Funnel() {
+  return (
+    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
+      <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">Where women drop off</div>
+      <h3 className="mt-1 text-2xl font-extrabold">Awareness → Consideration</h3>
+      <p className="mt-1 text-sm text-muted">Our research findings, grouped by the step where TechnoSport loses women shoppers.</p>
+      <div className="mt-5 flex flex-col items-center gap-2">
+        {FUNNEL.map((f, i) => (
+          <div key={f.step} className="w-full" style={{ maxWidth: f.width }}>
+            <div
+              className="rounded-3xl p-4 text-white sm:p-5"
+              style={{ background: i === 0 ? "linear-gradient(120deg,#EC5043,#C9372B)" : "linear-gradient(120deg,#A9261C,#1E1E1E)" }}
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/20 text-xl" aria-hidden>{f.emoji}</span>
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-white/80">Step {i + 1}</div>
+                  <div className="font-display text-xl font-extrabold">{f.step}</div>
+                </div>
+              </div>
+              <p className="mt-2 text-sm text-white/90">{f.q}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {f.rows.map((r) => (
+                  <li key={r.big + r.text} className="rounded-2xl bg-white/10 p-3">
+                    <div className="font-display text-lg font-extrabold">{r.big}</div>
+                    <div className={`text-sm ${r.quote ? "italic" : ""}`}>{r.text}</div>
+                    {(r.survey || r.note) && <div className="mt-1 text-[10px] text-white/70">{r.note ?? SURVEY}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {i < FUNNEL.length - 1 && <div className="py-1 text-center text-2xl text-orange" aria-hidden>▼</div>}
+          </div>
+        ))}
+      </div>
+      <Source>{DECK}</Source>
+    </section>
   );
 }
