@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Route, MapPin, Ruler, Shirt, Scale, Target, Swords, Download, Upload, RotateCcw, Hourglass } from "lucide-react";
+import { Route, MapPin, Ruler, Shirt, Scale, Target, Swords, Download, Upload, RotateCcw, Hourglass, Play } from "lucide-react";
+import { requestDemo } from "@/lib/confetti";
 import { StoreProvider, defaultState, normalise, useStore } from "@/lib/store";
 import ProblemTab from "@/components/ProblemTab";
 import CompetitionTab from "@/components/CompetitionTab";
@@ -12,13 +13,13 @@ import RangeTab from "@/components/RangeTab";
 import ScorerTab from "@/components/ScorerTab";
 
 const TABS = [
-  { id: "problem", label: "The Problem", short: "Problem", icon: Target },
-  { id: "competition", label: "Competition", short: "Rivals", icon: Swords },
-  { id: "strategy", label: "180-Day Plan", short: "Plan", icon: Route },
-  { id: "stores", label: "Store Map", short: "Stores", icon: MapPin },
-  { id: "size", label: "Size Card", short: "Size", icon: Ruler },
-  { id: "range", label: "Women's Range", short: "Range", icon: Shirt },
-  { id: "scorer", label: "Category Scorer", short: "Scorer", icon: Scale },
+  { id: "problem", label: "The Problem", short: "Problem", icon: Target, color: "#EC5043" },
+  { id: "competition", label: "Competition", short: "Rivals", icon: Swords, color: "#EC5043" },
+  { id: "strategy", label: "180-Day Plan", short: "Plan", icon: Route, color: "#EC5043" },
+  { id: "stores", label: "Store Map", short: "Stores", icon: MapPin, color: "#EC5043" },
+  { id: "size", label: "Size Card", short: "Size", icon: Ruler, color: "#EC5043" },
+  { id: "range", label: "Women's Range", short: "Range", icon: Shirt, color: "#EC5043" },
+  { id: "scorer", label: "Category Scorer", short: "Scorer", icon: Scale, color: "#EC5043" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 const isTab = (x: string): x is TabId => TABS.some((t) => t.id === x);
@@ -143,17 +144,35 @@ function App() {
         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink sm:hidden">MESA Business Strategy Lab</div>
-            <h1 className="mt-1 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"><span className="text-orange">Women&apos;s</span> Pilot Tracker</h1>
+            <h1 className="mt-1 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+              <span className="relative inline-block text-orange">
+                Women&apos;s
+                <svg viewBox="0 0 120 12" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full text-orange/60" aria-hidden>
+                  <path d="M2 8 Q 15 2, 30 7 T 60 7 T 90 7 T 118 6" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+                </svg>
+              </span> Pilot Tracker
+            </h1>
             <p className="mt-2 text-sm font-semibold text-ink/80 sm:text-base">Women&apos;s wear first: a 180-day plan, one pilot, one scale-or-stop decision</p>
           </div>
-          <DataButtons />
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <button
+              onClick={() => {
+                requestDemo();
+                goTo("strategy");
+              }}
+              className="wiggle inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+              style={{ background: "linear-gradient(120deg,#F47C70,#EC5043 50%,#C9372B)" }}
+            >
+              <Play className="h-4 w-4" aria-hidden /> Play the 180-day demo
+            </button>
+            <DataButtons />
+          </div>
         </div>
       </header>
 
-      <nav className="sticky top-0 z-[1100] bg-bg/95 backdrop-blur" aria-label="Sections">
+      <nav className="sticky top-0 z-[1100] bg-[#FFF9F6]/90 backdrop-blur" aria-label="Sections">
         <div className="mx-auto max-w-6xl overflow-x-auto px-4 [scrollbar-width:none]">
-          <div className="relative flex min-w-max items-center gap-5 py-3 lg:min-w-0 lg:justify-between">
-            <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t-2 border-dashed border-ink/15" aria-hidden />
+          <div className="flex min-w-max items-center gap-2 py-3 lg:min-w-0 lg:justify-between">
             {TABS.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -162,19 +181,14 @@ function App() {
                   key={t.id}
                   onClick={() => goTo(t.id)}
                   aria-current={active ? "page" : undefined}
-                  className="relative z-10 flex items-center gap-1.5 whitespace-nowrap bg-bg px-1.5 py-1"
+                  className={`wiggle flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition ${
+                    active ? "text-white shadow-md" : "bg-white text-ink/70 ring-1 ring-ink/10 hover:-translate-y-0.5 hover:text-ink hover:shadow-sm"
+                  }`}
+                  style={active ? { background: t.color } : undefined}
                 >
-                  {active ? (
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange text-white">
-                      <Icon className="h-4 w-4" aria-hidden />
-                    </span>
-                  ) : (
-                    <span className="h-2.5 w-2.5 rounded-full bg-steel" aria-hidden />
-                  )}
-                  <span className={active ? "text-base font-extrabold text-ink" : "text-sm font-semibold text-muted hover:text-ink"}>
-                    <span className="lg:hidden">{t.short}</span>
-                    <span className="hidden lg:inline">{t.label}</span>
-                  </span>
+                  <Icon className="h-4 w-4" aria-hidden style={active ? undefined : { color: t.color }} />
+                  <span className="lg:hidden">{t.short}</span>
+                  <span className="hidden lg:inline">{t.label}</span>
                 </button>
               );
             })}
@@ -182,7 +196,7 @@ function App() {
         </div>
       </nav>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">
+      <main key={tab} className="pop-in mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">
         {!loaded ? (
           <p className="text-sm text-muted">Loading…</p>
         ) : tab === "problem" ? (
@@ -204,7 +218,7 @@ function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t-2 border-dashed border-ink/15">
+      <footer className="mt-10 border-t border-ink/10">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
           MVP by Antara Pusalkar and Milind Mali, MESA School of Business.
         </div>

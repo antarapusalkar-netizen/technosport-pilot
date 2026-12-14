@@ -30,7 +30,7 @@ const GAPS: Gap[] = [
     evidence: (
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <div className="inline-block bg-black px-2 py-0.5 font-display text-2xl font-extrabold text-white">1.3K+</div>
+          <div className="inline-block rounded-lg bg-ink px-2 py-0.5 font-display text-2xl font-extrabold text-white">1.3K+</div>
           <div className="text-sm">reviews on the men&apos;s bestseller (Amazon)</div>
         </div>
         <div>
@@ -60,7 +60,7 @@ function Stat({ big, small, tone = "bg-panel" }: { big: string; small: string; t
 
 function GapPanel({ g }: { g: Gap }) {
   return (
-    <section className="flex flex-col border-t-[3px] border-black bg-white p-5 shadow-[0_1px_4px_rgba(0,0,0,0.12)] sm:p-6">
+    <section className="relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 pt-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-0.5 hover:shadow-md sm:p-6 sm:pt-7"><div className="absolute inset-x-0 top-0 h-1.5 bg-orange" aria-hidden />
       <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">
         {g.n} - {g.tag}
       </span>
@@ -120,7 +120,7 @@ export default function ProblemTab() {
         </Card>
       </div>
 
-      <section className="bg-black p-5 text-white sm:p-6">
+      <section className="rounded-3xl bg-ink p-5 text-white shadow-lg sm:p-6" style={{ backgroundImage: "radial-gradient(circle at 100% 0%, rgba(236,80,67,0.35), transparent 50%)" }}>
         <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange">What our research found</div>
         <h3 className="mt-1 text-2xl font-extrabold">What we did.</h3>
         <p className="mb-4 text-sm text-white/80">76 surveys, 1 store visit, 10 shopper conversations, and an audit of ads, posts, marketplaces and quick commerce.</p>

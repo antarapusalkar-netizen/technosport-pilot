@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Compass, Sparkles, Loader2 } from "lucide-react";
-import { useStore } from "@/lib/store";
+import { useStore, type AppState } from "@/lib/store";
 import { computeNext, planStatus } from "@/lib/nextStep";
 
 const ERRORS: Record<string, string> = {
@@ -12,8 +12,9 @@ const ERRORS: Record<string, string> = {
   timeout: "The AI took too long to answer.",
 };
 
-export default function NextStepCard() {
-  const { state } = useStore();
+export default function NextStepCard({ override }: { override?: AppState }) {
+  const { state: own } = useStore();
+  const state = override ?? own;
   const next = computeNext(state);
   const status = planStatus(state);
 
@@ -47,7 +48,7 @@ export default function NextStepCard() {
   const stale = ai && ai.forStatus !== status;
 
   return (
-    <section className="rounded-3xl bg-ink p-5 text-white sm:p-6" aria-live="polite">
+    <section className="rounded-3xl bg-ink p-5 text-white shadow-lg sm:p-6" style={{ backgroundImage: "radial-gradient(circle at 100% 0%, rgba(236,80,67,0.35), transparent 45%)" }} aria-live="polite">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange text-white">
           <Compass className="h-5 w-5" aria-hidden />
@@ -59,7 +60,7 @@ export default function NextStepCard() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl bg-white/10 p-4">
+      {!override && <div className="mt-4 rounded-2xl bg-white/10 p-4">
         {ai && !stale ? (
           <>
             <div className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-peach">
@@ -97,7 +98,7 @@ export default function NextStepCard() {
           {loading ? "Thinking…" : ai && !stale ? "Ask again" : "Ask the AI coach"}
         </button>
         <p className="mt-2 text-[11px] text-white/50">AI suggestion based only on the plan and what you ticked; check it before acting.</p>
-      </div>
+      </div>}
     </section>
   );
 }
